@@ -1,10 +1,12 @@
 <!doctype html>
-<!-- Bron: BMC_2027_v1.6.html | WHH en ChatGPT | 27-12-2026 -->
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="BMC 2027"><title>Blackpool BMC 2027</title><style>
+<html lang="nl">
+<!-- App: BMC 2027 v1.7 | Bronbestand: BMC_2027_v1.7.html --><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="BMC 2027"><title>Blackpool BMC 2027</title><style>
 *{box-sizing:border-box}body{font:16px system-ui;background:#f3f3fa;color:#24243b;margin:0}main{max-width:850px;margin:auto;padding:16px}header{position:relative;background:#444477;color:white;padding:22px;border-radius:12px;text-align:center}h1{margin:0}.version{position:absolute;right:9px;top:6px;color:white;font-size:12px}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:16px 0}button,a.btn{background:#666699;color:white;border:0;border-radius:7px;padding:12px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}button.active{background:#333355}section{background:white;border:1px solid #ccccdd;border-radius:10px;padding:16px}h2{color:#444477;margin-top:0}article{border-bottom:1px solid #ddd;padding:12px 0}input,select,textarea{font:inherit;padding:9px;border:1px solid #aaaacc;border-radius:5px;max-width:100%}textarea{width:100%;min-height:120px}label{display:block;margin:10px 0}small,footer{color:#666}footer{text-align:center;padding:20px} .warn{color:#a32626} .line{display:flex;gap:8px;flex-wrap:wrap;align-items:center} [hidden]{display:none!important}
 .dealer-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}.dealer-controls label{margin:0;flex:1;min-width:135px}.dealer-controls input,.dealer-controls select{display:block;width:100%;margin-top:5px}.dealer-table-wrap{overflow-x:auto}.dealer-table{width:100%;border-collapse:collapse;font-size:14px}.dealer-table th{background:#444477;color:#fff;text-align:left;padding:9px 7px}.dealer-table th button{background:transparent;padding:4px;text-align:left;font-size:inherit;font-weight:bold}.dealer-table td{border-bottom:1px solid #dddde9;padding:9px 7px}.dealer-table tbody tr:nth-child(even){background:#f3f3fa}.dealer-table td:nth-last-child(-n+2){text-align:center}.dealer-table input[type=checkbox]{width:22px;height:22px;accent-color:#555588;cursor:pointer;margin:4px}.dealer-table tr.visited{background:#e8f4e9!important}.dealer-table tr.planned:not(.visited){background:#fff5da!important}.dealer-name{font-weight:600;overflow-wrap:anywhere}.dealer-count{color:#444477;font-weight:600;margin:12px 0}.dealer-mobile-label{display:none}
 @media(max-width:600px){.dealer-table,.dealer-table tbody{display:block}.dealer-table thead{display:none}.dealer-table tr{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;border:1px solid #dddde9;border-radius:8px;margin:8px 0;padding:10px}.dealer-table td{border:0;padding:2px;min-width:0}.dealer-table td:first-child,.dealer-table td:nth-child(4){grid-column:1/-1}.dealer-table td:nth-child(2),.dealer-table td:nth-child(3){font-size:13px}.dealer-table td:nth-last-child(-n+2){text-align:left;display:flex;align-items:center;gap:7px;min-height:44px}.dealer-mobile-label{display:inline}.dealer-controls{gap:8px}.dealer-controls label:first-child{flex-basis:100%}}
-.dealer-quick button{min-height:44px;flex:1;touch-action:manipulation}.dealer-quick button[aria-pressed="true"]{background:#333355;outline:2px solid #9999bb;outline-offset:1px}.dealer-check{margin:0;min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;touch-action:manipulation}.dealer-controls select{min-height:44px;font-size:16px}@media(max-width:600px){.dealer-check{justify-content:flex-start;width:100%}}.apple-open{text-align:center}.dealer-url a{color:#444477;text-decoration:underline;display:inline-block;padding:8px 0}.dealer-url{white-space:nowrap}@media(max-width:600px){.dealer-table td.dealer-url{grid-column:1/-1}.dealer-url a{min-height:44px;display:inline-flex;align-items:center}}</style></head><body><main><header><span class="version">v1.6</span><h1>🎩 Blackpool 2027</h1><p>18–21 februari • Winter Gardens</p><strong id="count"></strong></header><nav id="nav"></nav><section id="view"></section><footer>v1.6 • 27-12-2026 • WHH en ChatGPT</footer></main><script>
+.dealer-quick button{min-height:44px;flex:1;touch-action:manipulation}.dealer-quick button[aria-pressed="true"]{background:#333355;outline:2px solid #9999bb;outline-offset:1px}.dealer-check{margin:0;min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;touch-action:manipulation}.dealer-controls select{min-height:44px;font-size:16px}@media(max-width:600px){.dealer-check{justify-content:flex-start;width:100%}}.apple-open{text-align:center}.dealer-url a{color:#444477;text-decoration:underline;display:inline-block;padding:8px 0}.dealer-url{white-space:nowrap}@media(max-width:600px){.dealer-table td.dealer-url{grid-column:1/-1}.dealer-url a{min-height:44px;display:inline-flex;align-items:center}}#cloudPanel{margin-top:12px;padding:12px;border:1px solid #ccccdd;border-radius:8px;background:white}#cloudPanel summary{cursor:pointer;font-size:14px;font-weight:600;overflow-wrap:anywhere}#cloudStatus[data-kind=ok]{color:#26723b}#cloudStatus[data-kind=error]{color:#a32626}#cloudStatus[data-kind=wait]{color:#795600}#cloudPanel form{margin-top:12px}#cloudPanel input,#cloudPanel textarea{width:100%}#cloudPanel button{margin:5px 5px 0 0}#cloudConfig{font:13px monospace;min-height:110px}#cloudAccount{display:block;overflow-wrap:anywhere}
+</style></head><body><main><header><span class="version">v1.7</span><h1>🎩 Blackpool 2027</h1><p>18–21 februari • Winter Gardens</p><strong id="count"></strong></header><details id="cloudPanel"><summary><span id="cloudStatus" aria-live="polite">Firebase · lokaal opgeslagen</span></summary><small id="cloudAccount"></small><form id="cloudConfigForm"><div id="cloudSetup"><label>Firebase-configuratie<textarea id="cloudConfig" placeholder="Plak firebaseConfig uit Firebase Console" spellcheck="false" required></textarea></label><button id="cloudConnect">Verbinden</button></div></form><form id="cloudLogin" hidden><label>E-mailadres <input type="email" id="cloudEmail" autocomplete="username" required></label><label>Wachtwoord <input type="password" id="cloudPassword" autocomplete="current-password" required></label><button id="cloudSignIn">Inloggen</button></form><div class="line"><button type="button" id="cloudRetry">Opnieuw verbinden</button><button type="button" id="cloudLogout" hidden>Uitloggen</button><button type="button" id="cloudBackup" hidden>Oude lokale kopie exporteren</button></div><p><small>Gebruik dezelfde Firebase-gebruiker als in de testapp. Eerste apparaat: lokale gegevens worden naar de cloud gekopieerd als er nog geen BMC-document is. Volgende apparaten: bestaande cloudgegevens krijgen voorrang; de oude lokale gegevens blijven als aparte back-up beschikbaar. Wijzigingen offline worden lokaal in een wachtrij bewaard.</small></p></details><nav id="nav"></nav><section id="view"></section><footer>v1.7 • 29-12-2026 • WHH en ChatGPT</footer></main><script>
+// v1.7: Firebase-synchronisatie met lokale opslag en wachtrij.
 // v1.6: Area uit de looplijst en oude Apple-opdrachtlinks uit instellingen; bestaande bezoekstatus behouden.
 // v1.5: Apple-notities start BMC open; dealerwebsites uit nieuwe CSV, bestaande vinkjes behouden.
 // v1.4: iPad-vriendelijke status-sortering, aangevinkt standaard bovenaan en grotere aanraakvlakken.
@@ -13,7 +15,7 @@
 // v1.1: meerdere Apple-notities, migratie oude link, back-up en pictogrammen.
 // v1.0: eerste versie; reis, kalender, ICS, favorieten, checklist, notities en links.
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const key='bmc2027-v1';let state={events:[],checks:{},notes:'',wish:'',link:'',alarm:15,dealerStatus:{}};try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{};function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{alert('Opslaan op dit apparaat is niet gelukt. Exporteer een back-up.')}}
+let cloudCapture=()=>{};const key='bmc2027-v1';let state={events:[],checks:{},notes:'',wish:'',link:'',alarm:15,dealerStatus:{}};try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{};function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{alert('Opslaan op dit apparaat is niet gelukt. Exporteer een back-up.')}cloudCapture()}
 const defaultNames=['Looplijst','Logboek','Tijdschema','Aantekeningen','Ticket','Ticket Special','Ticket Hotel','Vliegticket'];
 function validLink(s){try{let u=new URL(s);return ['https:','shortcuts:','mobilenotes:'].includes(u.protocol)}catch{return false}}
 function shortcutLink(name){return "shortcuts://run-shortcut?name="+encodeURIComponent("BMC "+name)}
@@ -74,12 +76,158 @@ if(tab==='Kalender'||tab==='Favorieten'){if(tab==='Kalender')h+=`<label>Dag <sel
 if(tab==='BMC-updates')h+='<p>Stand 11 december 2026. Exacte tijden nog niet bekend; publicatiedata onbekend.</p>'+artists.map(a=>`<article><b>${a[0]}</b><p>${a[1]}</p><a href="https://www.blackpoolmagicconvention.com/upcoming/?bmc_artist=${a[2]}">Officiële bron</a></article>`).join('')+'<p><a href="https://www.blackpoolmagicconvention.com/upcoming/">Actueel officieel programma</a></p><p><a href="https://chatgpt.com/space/page_be36e3a737f4819184d31c72c4c3f889">Mijn actuele BMC-logboek</a></p>';
 if(tab==='Looplijst')h+=dealerPage();
 if(tab==='Checklist')h+=checks.map((c,i)=>`<label><input type="checkbox" ${state.checks[i]?'checked':''} onchange="state.checks[${i}]=this.checked;save()"> ${c}</label>`).join('');
-if(tab==='Notities'||tab==='Wensenlijst'){let k=tab==='Notities'?'notes':'wish';h+=`<textarea placeholder="Schrijf hier…" oninput="state.${k}=this.value;save()">${esc(state[k])}</textarea><p>Wordt lokaal opgeslagen.</p>`}
-if(tab==='Instellingen')h+=`<label>Agenda-waarschuwing <select onchange="state.alarm=Number(this.value);save()">${[5,10,15,30,60].map(n=>`<option ${state.alarm===n?'selected':''}>${n}</option>`).join('')}</select> minuten vooraf</label><button onclick="download(JSON.stringify(state,null,2),'blackpool-backup.json','application/json')">Back-up exporteren</button><label>Back-up terugzetten <input type="file" accept=".json" onchange="restore(this)"></label><p>Gegevens en vinkjes blijven lokaal in deze browser. Maak een back-up voordat je browsergegevens wist. ICS-import en meldingen zijn afhankelijk van je agenda-app.</p>`;
+if(tab==='Notities'||tab==='Wensenlijst'){let k=tab==='Notities'?'notes':'wish';h+=`<textarea placeholder="Schrijf hier…" oninput="state.${k}=this.value;save()">${esc(state[k])}</textarea><p>Wordt lokaal opgeslagen en bij verbinding gesynchroniseerd.</p>`}
+if(tab==='Instellingen')h+=`<label>Agenda-waarschuwing <select onchange="state.alarm=Number(this.value);save()">${[5,10,15,30,60].map(n=>`<option ${state.alarm===n?'selected':''}>${n}</option>`).join('')}</select> minuten vooraf</label><button onclick="download(JSON.stringify(state,null,2),'blackpool-backup.json','application/json')">Back-up exporteren</button><label>Back-up terugzetten <input type="file" accept=".json" onchange="restore(this)"></label><p>Gegevens en vinkjes blijven lokaal beschikbaar en worden via Firebase gesynchroniseerd. Maak een back-up voordat je browsergegevens wist. ICS-import en meldingen zijn afhankelijk van je agenda-app.</p>`;
 $('view').innerHTML=h;if(tab==='Looplijst')renderDealerRows();let f=$('eventform');if(f)f.onsubmit=e=>{e.preventDefault();let v=Object.fromEntries(new FormData(f));if(v.end<=v.start)return alert('Eindtijd moet na begintijd liggen.');state.events.push({...v,date:day,id:crypto.randomUUID?crypto.randomUUID():Date.now().toString(36),fav:false});save();render()}}
 function collectNotes(){let list=state.appleNotes.map((n,i)=>({name:$('name'+i).value.trim(),link:$('url'+i).value.trim()}));if(list.some(n=>!n.name||(n.link&&!validLink(n.link)))){alert('Vul een naam en een geldige link in.');return false}state.appleNotes=list;return true}function saveNotes(){if(collectNotes()){save();render()}}function addNote(){if(collectNotes()){state.appleNotes.push({name:'Nieuwe notitie',link:''});save();render()}}function deleteNote(i){if(collectNotes()&&confirm('Notitie uit de app verwijderen?')){state.appleNotes.splice(i,1);save();render()}}function favorite(id){let e=state.events.find(x=>x.id===id);e.fav=!e.fav;save();render()}function removeEvent(id){if(confirm('Activiteit verwijderen?')){state.events=state.events.filter(x=>x.id!==id);save();render()}}
 function download(s,n,t){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:t}));a.download=n;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
 function restore(i){let f=i.files[0];if(!f)return;f.text().then(t=>{let v=JSON.parse(t);if(!Array.isArray(v.events)||!v.checks||!v.events.every(e=>/^[\w-]+$/.test(e.id)&&/^2027-02-(17|18|19|20|21|22)$/.test(e.date)&&/^\d\d:\d\d$/.test(e.start)&&/^\d\d:\d\d$/.test(e.end)))throw Error();if(v.link&&!validLink(v.link))throw Error();if(v.appleNotes!==undefined&&(!Array.isArray(v.appleNotes)||!v.appleNotes.every(n=>n&&typeof n.name==='string'&&typeof n.link==='string'&&(!n.link||validLink(n.link)))))throw Error();if(confirm('Huidige gegevens vervangen?')){state=v;migrate();render()}}).catch(()=>alert('Ongeldige back-up'))}
 function icsText(s){return String(s||'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}function exportICS(fav,id){let ev=state.events.filter(e=>id?e.id===id:fav?e.fav:e.date===day);if(!ev.length)return alert('Geen activiteiten om te exporteren.');let stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z');let lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//WHH//BMC 2027//NL','CALSCALE:GREGORIAN'];for(let e of ev){let dt=t=>e.date.replace(/-/g,'')+'T'+t.replace(':','')+'00Z';// Februari: Britse tijd = UTC.
 lines.push('BEGIN:VEVENT','UID:'+e.id+'@bmc2027','DTSTAMP:'+stamp,'DTSTART:'+dt(e.start),'DTEND:'+dt(e.end),'SUMMARY:'+icsText(e.title),'LOCATION:'+icsText(e.room),'DESCRIPTION:'+icsText(e.type),'BEGIN:VALARM','TRIGGER:-PT'+(Number(state.alarm)||15)+'M','ACTION:DISPLAY','DESCRIPTION:'+icsText(e.title),'END:VALARM','END:VEVENT')}lines.push('END:VCALENDAR');download(lines.join('\r\n')+'\r\n','blackpool.ics','text/calendar;charset=utf-8')}
-render();</script></body></html>
+render();
+// Firebase-synchronisatie (v1.7). Eigen document, onafhankelijk van de testapp.
+const cloudKey='bmc2027-firebase-v1', configKey='WimsApps.FirebaseTest.config.v1';
+const migrationBackupKey='bmc2027-voor-firebase';
+const clone=v=>JSON.parse(JSON.stringify(v));
+let cloudMeta={binding:null,pending:{}};
+try{const m=JSON.parse(localStorage.getItem(cloudKey)||'null');if(m&&m.pending&&typeof m.pending==='object')cloudMeta=m}catch{}
+let sdk,auth,db,ref,unsubscribe,currentUser,currentConfig,cloudReady=false,cloudOnline=false,connecting=false,writing=false,writeTimer,epoch=0;
+let savedFlat;
+function own(o,k,v){Object.defineProperty(o,k,{value:v,enumerable:true,writable:true,configurable:true})}
+function slot(o,p,v){for(let i=0;i<p.length-1;i++){if(!Object.hasOwn(o,p[i])||!o[p[i]]||typeof o[p[i]]!=='object')own(o,p[i],{});o=o[p[i]]}own(o,p.at(-1),v)}
+function flatState(s){
+ const m={}; const add=(p,v)=>m[JSON.stringify(p)]=clone(v);
+ for(const k of ['notes','wish','alarm','appleNotes','shortcutMigration12'])if(s[k]!==undefined)add([k],s[k]);
+ for(const [k,v] of Object.entries(s.checks||{}))if(/^\d+$/.test(k))add(['checks',k],!!v);
+ for(const [id,v] of Object.entries(s.dealerStatus||{}))if(dealers.some(d=>d.id===id)&&v&&typeof v==='object')for(const k of ['planned','visited'])if(Object.hasOwn(v,k))add(['dealerStatus',id,k],!!v[k]);
+ for(const e of s.events||[])if(e&&typeof e.id==='string'&&/^[\w-]+$/.test(e.id))add(['eventsById',e.id],e);
+ return m;
+}
+function patchFrom(flat){const data={};for(const [k,v] of Object.entries(flat))slot(data,JSON.parse(k),v);return data}
+function stateFromCloud(d){
+ const result={events:[],checks:{},notes:'',wish:'',alarm:15,dealerStatus:{},appleNotes:defaultNames.map(name=>({name,link:shortcutLink(name)})),shortcutMigration12:true};
+ for(const k of ['notes','wish'])if(typeof d[k]==='string')result[k]=d[k];
+ if([5,10,15,30,60].includes(d.alarm))result.alarm=d.alarm;
+ if(Array.isArray(d.appleNotes)&&d.appleNotes.every(n=>n&&typeof n.name==='string'&&typeof n.link==='string'&&(!n.link||validLink(n.link))))result.appleNotes=d.appleNotes;
+ for(const [k,v] of Object.entries(d.checks||{}))if(/^\d+$/.test(k)&&typeof v==='boolean')result.checks[k]=v;
+ for(const dealer of dealers){const v=d.dealerStatus?.[dealer.id];if(v&&typeof v==='object'){const flags={};for(const k of ['planned','visited'])if(typeof v[k]==='boolean')flags[k]=v[k];if(Object.keys(flags).length)result.dealerStatus[dealer.id]=flags}}
+ for(const [id,e] of Object.entries(d.eventsById||{}))if(e&&/^[\w-]+$/.test(id)&&e.id===id&&/^2027-02-(17|18|19|20|21|22)$/.test(e.date)&&/^\d\d:\d\d$/.test(e.start)&&/^\d\d:\d\d$/.test(e.end))result.events.push(e);
+ return result;
+}
+function writeLocal(){try{localStorage.setItem(key,JSON.stringify(state));return true}catch{return false}}
+function persistMeta(){try{localStorage.setItem(cloudKey,JSON.stringify(cloudMeta));return true}catch{cloudStatus('Lokale synchronisatiewachtrij kan niet worden opgeslagen. Maak een back-up.','error');return false}}
+function cloudStatus(msg,kind='wait'){$('cloudStatus').textContent=msg;$('cloudStatus').dataset.kind=kind}
+function statusPending(){const n=Object.keys(cloudMeta.pending).length;cloudStatus(n?'Firebase · '+n+' wijziging(en) wachten op opslag':cloudOnline?'Firebase · gesynchroniseerd':'Firebase · lokaal opgeslagen, verbinding niet bevestigd',n||!cloudOnline?'wait':'ok')}
+function refreshRemote(){
+ if(tab==='Looplijst'){renderDealerRows();return}
+ if(tab==='Notities'||tab==='Wensenlijst'){
+  const t=$('view').querySelector('textarea');if(t){const val=tab==='Notities'?state.notes:state.wish;if(t.value!==val){const a=t.selectionStart,b=t.selectionEnd;t.value=val;if(t===document.activeElement)t.setSelectionRange(Math.min(a,val.length),Math.min(b,val.length))}return}
+ }
+ const f=$('eventform');const values=f?Object.fromEntries(new FormData(f)):null;
+ render();if(values&&$('eventform'))for(const [name,value] of Object.entries(values))if($('eventform').elements[name])$('eventform').elements[name].value=value;
+}
+function applyCloud(d){
+ const next=clone(d);for(const [k,entry] of Object.entries(cloudMeta.pending))slot(next,JSON.parse(k),entry.value);
+ const newState=stateFromCloud(next);
+ if(JSON.stringify(flatState(state))!==JSON.stringify(flatState(newState))){state=newState;savedFlat=flatState(state);if(!writeLocal())cloudStatus('Cloudgegevens ontvangen; lokale opslag mislukt.','error');refreshRemote()}
+}
+function captureChanges(){
+ const next=flatState(state);
+ if(cloudMeta.binding){
+  let changed=false;
+  for(const k of new Set([...Object.keys(savedFlat||{}),...Object.keys(next)])){
+   const a=savedFlat?.[k], b=next[k];
+   if(JSON.stringify(a)!==JSON.stringify(b)){cloudMeta.pending[k]={value:b===undefined?null:b,token:Date.now()+'-'+Math.random()};changed=true}
+  }
+  if(changed){persistMeta();statusPending();scheduleWrite()}
+ }
+ savedFlat=next;
+}
+savedFlat=flatState(state);
+cloudCapture=captureChanges;
+function scheduleWrite(){clearTimeout(writeTimer);if(cloudReady&&cloudOnline&&currentUser)writeTimer=setTimeout(flushCloud,500)}
+async function flushCloud(){
+ if(writing||!cloudReady||!cloudOnline||!ref||!currentUser)return;
+ const entries=clone(cloudMeta.pending), keys=Object.keys(entries);if(!keys.length){statusPending();return}
+ const run=epoch;writing=true;statusPending();
+ try{
+  const patch=patchFrom(Object.fromEntries(keys.map(k=>[k,entries[k].value])));
+  patch.gewijzigdOp=sdk.serverTimestamp();
+  const fields=keys.map(k=>new sdk.FieldPath(...JSON.parse(k)));fields.push(new sdk.FieldPath('gewijzigdOp'));
+  await sdk.setDoc(ref,patch,{mergeFields:fields});
+  if(epoch!==run)return;
+  for(const k of keys)if(cloudMeta.pending[k]?.token===entries[k].token)delete cloudMeta.pending[k];
+  persistMeta();statusPending();
+ }catch(e){if(epoch===run){cloudOnline=false;cloudStatus('Firebase-opslag mislukt: '+(e.code||e.message)+'. Wijzigingen blijven lokaal bewaard.','error')}}
+ finally{if(epoch===run){writing=false;if(Object.keys(cloudMeta.pending).length)scheduleWrite()}}
+}
+function parseConfig(text){
+ const a=text.indexOf('{'),b=text.lastIndexOf('}');if(a<0||b<=a)throw Error('Geen geldig configuratieobject.');
+ const c=JSON.parse(text.slice(a,b+1).replace(/([{,]\s*)([A-Za-z_$][\w$]*)\s*:/g,'$1"$2":').replace(/,\s*}/g,'}'));
+ for(const k of ['apiKey','authDomain','projectId','appId'])if(typeof c[k]!=='string'||!c[k].trim()||c[k].includes('...'))throw Error('Configuratie mist '+k);
+ return c;
+}
+function storedConfig(){try{return JSON.parse(localStorage.getItem(configKey)||'null')}catch{return null}}
+function cloudLoginView(user){
+ $('cloudLogin').hidden=!!user||!auth;$('cloudLogout').hidden=!user;$('cloudAccount').textContent=user?user.email||'Ingelogd':'';
+}
+function disconnectListener(){epoch++;unsubscribe?.();unsubscribe=undefined;clearTimeout(writeTimer);cloudReady=false;cloudOnline=false;writing=false;ref=undefined}
+async function startCloud(user){
+ disconnectListener();currentUser=user;cloudLoginView(user);
+ if(!user){$('cloudPanel').open=true;cloudStatus(cloudMeta.binding?'Firebase · niet ingelogd, wijzigingen blijven lokaal':'Firebase · log in om te synchroniseren');return}
+ const run=epoch,binding=currentConfig.projectId+'|'+user.uid;
+ if(cloudMeta.binding&&cloudMeta.binding!==binding){cloudStatus('Dit apparaat bevat BMC-gegevens van een ander Firebase-account. Log in met het oorspronkelijke account.','error');return}
+ cloudStatus('Firebase · gegevens ophalen…');
+ ref=sdk.doc(db,'users',user.uid,'apps','bmc2027');
+ const documentRef=ref;
+ try{
+  const initial=clone(state), first=!cloudMeta.binding;
+  const initialData=patchFrom(flatState(initial));initialData.gewijzigdOp=sdk.serverTimestamp();
+  const existed=await sdk.runTransaction(db,async tx=>{const snap=await tx.get(documentRef);if(!snap.exists())tx.set(documentRef,initialData);return snap.exists()});
+  if(epoch!==run)return;
+  if(first&&existed){
+   // Nooit bestaande clouddata overschrijven met een oude lokale kopie.
+   try{localStorage.setItem(migrationBackupKey,JSON.stringify(state))}catch{cloudStatus('Kan oude lokale gegevens niet veiligstellen. Exporteer eerst een back-up en klik Opnieuw verbinden.','error');return}
+   $('cloudBackup').hidden=false;
+  }
+  if(first&&!existed){
+   // Wijzigingen tijdens de eerste verbinding nog meenemen.
+   const before=flatState(initial),now=flatState(state);
+   for(const k of new Set([...Object.keys(before),...Object.keys(now)]))if(JSON.stringify(before[k])!==JSON.stringify(now[k]))cloudMeta.pending[k]={value:now[k]===undefined?null:now[k],token:Date.now()+'-'+Math.random()};
+  }
+  cloudMeta.binding=binding;persistMeta();
+  unsubscribe=sdk.onSnapshot(documentRef,{includeMetadataChanges:true},snap=>{
+   if(epoch!==run)return;
+   if(snap.metadata.fromCache){cloudOnline=false;statusPending();return}
+   if(snap.metadata.hasPendingWrites){cloudStatus('Firebase · wijzigingen worden opgeslagen…');return}
+   if(!snap.exists()){cloudOnline=false;cloudStatus('BMC-document ontbreekt. Klik op Opnieuw verbinden.','error');return}
+   cloudReady=true;cloudOnline=true;applyCloud(snap.data());statusPending();scheduleWrite();
+  },e=>{if(epoch===run){cloudOnline=false;cloudStatus('Firebase: '+(e.code==='permission-denied'?'geen toegang. Controleer de regels voor bmc2027.':e.code||e.message),'error')}});
+ }catch(e){if(epoch===run)cloudStatus('Firebase: '+(e.code==='permission-denied'?'geen toegang. Controleer de regels voor bmc2027.':e.code||e.message)+'. Lokale gegevens blijven bewaard.','error')}
+}
+async function connectCloud(config){
+ if(connecting||auth)return;connecting=true;$('cloudConnect').disabled=true;cloudStatus('Firebase · verbinden…');
+ try{
+  const base='https://www.gstatic.com/firebasejs/13.5.1/';
+  const [a,b,c]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
+  sdk={...a,...b,...c};currentConfig=config;
+  const app=sdk.initializeApp(config,'WimsApps-BMC-v1');auth=sdk.getAuth(app);db=sdk.getFirestore(app);
+  try{localStorage.setItem(configKey,JSON.stringify(config))}catch{}
+  $('cloudSetup').hidden=true;$('cloudLogin').hidden=false;
+  sdk.onAuthStateChanged(auth,startCloud,e=>cloudStatus(e.code||e.message,'error'));
+ }catch(e){cloudStatus('Firebase-verbinding mislukt: '+(e.code||e.message),'error');$('cloudConnect').disabled=false}
+ finally{connecting=false}
+}
+$('cloudConfigForm').onsubmit=e=>{e.preventDefault();try{connectCloud(parseConfig($('cloudConfig').value))}catch(e){cloudStatus(e.message,'error')}};
+$('cloudLogin').onsubmit=async e=>{e.preventDefault();$('cloudSignIn').disabled=true;try{await sdk.signInWithEmailAndPassword(auth,$('cloudEmail').value.trim(),$('cloudPassword').value)}catch(e){cloudStatus(e.code==='auth/invalid-credential'?'E-mailadres of wachtwoord onjuist.':e.code||e.message,'error')}finally{$('cloudPassword').value='';$('cloudSignIn').disabled=false}};
+$('cloudLogout').onclick=async()=>{if(Object.keys(cloudMeta.pending).length&&!confirm('Er wachten nog wijzigingen op synchronisatie. Toch uitloggen?'))return;try{await sdk.signOut(auth)}catch(e){cloudStatus(e.code||e.message,'error')}};
+$('cloudRetry').onclick=()=>{if(auth&&currentUser)startCloud(currentUser);else if(!auth){const c=storedConfig();if(c)connectCloud(c);else $('cloudPanel').open=true}else $('cloudPanel').open=true};
+$('cloudBackup').onclick=()=>{const old=localStorage.getItem(migrationBackupKey);if(old)download(old,'bmc-voor-firebase.json','application/json')};
+window.addEventListener('online',()=>{if(currentUser&&!cloudReady)startCloud(currentUser);else scheduleWrite()});
+window.addEventListener('offline',()=>{cloudOnline=false;statusPending()});
+try{$('cloudBackup').hidden=!localStorage.getItem(migrationBackupKey)}catch{}
+const cfg=storedConfig();
+if(cfg){$('cloudConfig').value=JSON.stringify(cfg,null,2);connectCloud(cfg)}
+else{$('cloudPanel').open=true;cloudStatus('Firebase · nog niet ingesteld; gegevens blijven lokaal')}
+
+</script></body></html>
