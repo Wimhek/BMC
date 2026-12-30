@@ -75,7 +75,9 @@ Na de koppeling bewaart de app offline wijzigingen in een lokale wachtrij. Het F
 
 ## Versiegeschiedenis
 
-### v1.8 BMC updates losgekoppeld van html
+### v1.8 - BMC updates losgekoppeld van html (30 december 2026)
+  - Mogelijk om updates te importeren
+  - bijhouden of update gelezen is
 
 
 ### v1.7 – Firebase-synchronisatie (29 december 2026)
