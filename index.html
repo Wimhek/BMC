@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="nl">
+<!-- App: BMC 2027 v1.8 | Bronbestand: BMC_2027_v1.8.html --><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="BMC 2027"><title>Blackpool BMC 2027</title><style>
+*{box-sizing:border-box}body{font:16px system-ui;background:#f3f3fa;color:#24243b;margin:0}main{max-width:850px;margin:auto;padding:16px}header{position:relative;background:#444477;color:white;padding:22px;border-radius:12px;text-align:center}h1{margin:0}.version{position:absolute;right:9px;top:6px;color:white;font-size:12px}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:16px 0}button,a.btn{background:#666699;color:white;border:0;border-radius:7px;padding:12px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}button.active{background:#333355}section{background:white;border:1px solid #ccccdd;border-radius:10px;padding:16px}h2{color:#444477;margin-top:0}article{border-bottom:1px solid #ddd;padding:12px 0}input,select,textarea{font:inherit;padding:9px;border:1px solid #aaaacc;border-radius:5px;max-width:100%}textarea{width:100%;min-height:120px}label{display:block;margin:10px 0}small,footer{color:#666}footer{text-align:center;padding:20px} .warn{color:#a32626} .line{display:flex;gap:8px;flex-wrap:wrap;align-items:center} [hidden]{display:none!important}
+.dealer-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}.dealer-controls label{margin:0;flex:1;min-width:135px}.dealer-controls input,.dealer-controls select{display:block;width:100%;margin-top:5px}.dealer-table-wrap{overflow-x:auto}.dealer-table{width:100%;border-collapse:collapse;font-size:14px}.dealer-table th{background:#444477;color:#fff;text-align:left;padding:9px 7px}.dealer-table th button{background:transparent;padding:4px;text-align:left;font-size:inherit;font-weight:bold}.dealer-table td{border-bottom:1px solid #dddde9;padding:9px 7px}.dealer-table tbody tr:nth-child(even){background:#f3f3fa}.dealer-table td:nth-last-child(-n+2){text-align:center}.dealer-table input[type=checkbox]{width:22px;height:22px;accent-color:#555588;cursor:pointer;margin:4px}.dealer-table tr.visited{background:#e8f4e9!important}.dealer-table tr.planned:not(.visited){background:#fff5da!important}.dealer-name{font-weight:600;overflow-wrap:anywhere}.dealer-count{color:#444477;font-weight:600;margin:12px 0}.dealer-mobile-label{display:none}
+@media(max-width:600px){.dealer-table,.dealer-table tbody{display:block}.dealer-table thead{display:none}.dealer-table tr{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;border:1px solid #dddde9;border-radius:8px;margin:8px 0;padding:10px}.dealer-table td{border:0;padding:2px;min-width:0}.dealer-table td:first-child,.dealer-table td:nth-child(4){grid-column:1/-1}.dealer-table td:nth-child(2),.dealer-table td:nth-child(3){font-size:13px}.dealer-table td:nth-last-child(-n+2){text-align:left;display:flex;align-items:center;gap:7px;min-height:44px}.dealer-mobile-label{display:inline}.dealer-controls{gap:8px}.dealer-controls label:first-child{flex-basis:100%}}
+.dealer-quick button{min-height:44px;flex:1;touch-action:manipulation}.dealer-quick button[aria-pressed="true"]{background:#333355;outline:2px solid #9999bb;outline-offset:1px}.dealer-check{margin:0;min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;touch-action:manipulation}.dealer-controls select{min-height:44px;font-size:16px}@media(max-width:600px){.dealer-check{justify-content:flex-start;width:100%}}.apple-open{text-align:center}.dealer-url a{color:#444477;text-decoration:underline;display:inline-block;padding:8px 0}.dealer-url{white-space:nowrap}@media(max-width:600px){.dealer-table td.dealer-url{grid-column:1/-1}.dealer-url a{min-height:44px;display:inline-flex;align-items:center}}#cloudPanel{margin-top:12px;padding:12px;border:1px solid #ccccdd;border-radius:8px;background:white}#cloudPanel summary{cursor:pointer;font-size:14px;font-weight:600;overflow-wrap:anywhere}#cloudStatus[data-kind=ok]{color:#26723b}#cloudStatus[data-kind=error]{color:#a32626}#cloudStatus[data-kind=wait]{color:#795600}#cloudPanel form{margin-top:12px}#cloudPanel input,#cloudPanel textarea{width:100%}#cloudPanel button{margin:5px 5px 0 0}#cloudConfig{font:13px monospace;min-height:110px}#cloudAccount{display:block;overflow-wrap:anywhere}
+/* BMC-updates v1.8 */
+.news-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.news-toolbar>button{flex:1;min-height:44px}.news-meta{color:#444477;background:#eeeef7;border:1px solid #ccccdd;border-radius:8px;padding:12px;line-height:1.55}.news-import{padding:12px;border:1px solid #9999bb;border-radius:8px;margin:12px 0;background:#f8f8fd}.news-import h3{margin-top:0}.news-import input[type=file]{max-width:100%;display:block}.news-paste{width:100%;min-height:105px;font:14px monospace}.news-filters label{flex:1;margin:0}.news-filters button{flex:0 1 auto}.news-heading{background:#e2e2f0;padding:8px 10px;border-radius:6px;color:#444477;font-size:16px;margin:17px 0 8px}.news-heading small{font-weight:normal}.news-article{margin:8px 0;padding:12px;border-left:4px solid #ccccdd}.news-unread{border-left-color:#666699;background:#f7f7ff}.news-title{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.news-badge{background:#dcecdc;color:#205522;border-radius:5px;padding:3px 7px;font-size:12px;white-space:nowrap}.news-article p{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.news-article small{display:block;color:#575772}.news-links{align-items:center;justify-content:space-between;margin-top:8px}.news-links button{min-height:38px}.news-empty{color:#666678;margin:8px 0 12px}.news-feedback{background:#e5f1e7;border-radius:6px;padding:9px;color:#254d2b;overflow-wrap:anywhere}.news-error{background:#fae6e5;color:#8a2727}button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:600px){.news-toolbar>button{font-size:14px;padding:8px}.news-filters label{min-width:120px}.news-meta{font-size:14px}.news-article small{font-size:12px}.news-import .line button{flex:1}}
+</style></head><body><main><header><span class="version">v1.8</span><h1>🎩 Blackpool 2027</h1><p>18–21 februari • Winter Gardens</p><strong id="count"></strong></header><details id="cloudPanel"><summary><span id="cloudStatus" aria-live="polite">Firebase · lokaal opgeslagen</span></summary><small id="cloudAccount"></small><form id="cloudConfigForm"><div id="cloudSetup"><label>Firebase-configuratie<textarea id="cloudConfig" placeholder="Plak firebaseConfig uit Firebase Console" spellcheck="false" required></textarea></label><button id="cloudConnect">Verbinden</button></div></form><form id="cloudLogin" hidden><label>E-mailadres <input type="email" id="cloudEmail" autocomplete="username" required></label><label>Wachtwoord <input type="password" id="cloudPassword" autocomplete="current-password" required></label><button id="cloudSignIn">Inloggen</button></form><div class="line"><button type="button" id="cloudRetry">Opnieuw verbinden</button><button type="button" id="cloudLogout" hidden>Uitloggen</button><button type="button" id="cloudBackup" hidden>Oude lokale kopie exporteren</button></div><p><small>Gebruik dezelfde Firebase-gebruiker als in de testapp. Eerste apparaat: lokale gegevens worden naar de cloud gekopieerd als er nog geen BMC-document is. Volgende apparaten: bestaande cloudgegevens krijgen voorrang; de oude lokale gegevens blijven als aparte back-up beschikbaar. Wijzigingen offline worden lokaal in een wachtrij bewaard.</small></p></details><nav id="nav"></nav><section id="view"></section><footer>v1.8 • 30-12-2026 • WHH en ChatGPT</footer></main><script>
+// v1.8: BMC-updates importeren, lezen, dedupliceren en synchroniseren.
+// v1.7: Firebase-synchronisatie met lokale opslag en wachtrij.
+// v1.6: Area uit de looplijst en oude Apple-opdrachtlinks uit instellingen; bestaande bezoekstatus behouden.
+// v1.5: Apple-notities start BMC open; dealerwebsites uit nieuwe CSV, bestaande vinkjes behouden.
+// v1.4: iPad-vriendelijke status-sortering, aangevinkt standaard bovenaan en grotere aanraakvlakken.
+// v1.3: sorteerbare dealerlooplijst met 210 dealers, zoekfunctie en lokale bezoekstatus.
+// v1.2: lokale Apple-opdrachten per notitie, versie rechtsboven, behoud bestaande gegevens.
+// v1.1: meerdere Apple-notities, migratie oude link, back-up en pictogrammen.
+// v1.0: eerste versie; reis, kalender, ICS, favorieten, checklist, notities en links.
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cloudCapture=()=>{};const key='bmc2027-v1';let state={events:[],checks:{},notes:'',wish:'',link:'',alarm:15,dealerStatus:{}};try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{};function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{alert('Opslaan op dit apparaat is niet gelukt. Exporteer een back-up.')}cloudCapture()}
+const defaultNames=['Looplijst','Logboek','Tijdschema','Aantekeningen','Ticket','Ticket Special','Ticket Hotel','Vliegticket'];
+function validLink(s){try{let u=new URL(s);return ['https:','shortcuts:','mobilenotes:'].includes(u.protocol)}catch{return false}}
+function shortcutLink(name){return "shortcuts://run-shortcut?name="+encodeURIComponent("BMC "+name)}
+function migrate(){if(!Array.isArray(state.appleNotes)){state.appleNotes=defaultNames.map(name=>({name,link:''}));if(state.link&&validLink(state.link))state.appleNotes.push({name:'Reisnotitie (bestaand)',link:state.link});}if(!state.shortcutMigration12){state.appleNotes.forEach(n=>{if(!n.link&&defaultNames.includes(n.name))n.link=shortcutLink(n.name)});state.shortcutMigration12=true}delete state.link;if(!state.dealerStatus||typeof state.dealerStatus!=='object'||Array.isArray(state.dealerStatus))state.dealerStatus={};save()}migrate();
+const trip=[['2027-02-17','09:45–10:05','KL1031 Amsterdam → Manchester','Bevestigd'],['2027-02-17','12:17–13:50','Trein Manchester Airport → Blackpool North','Voorlopig'],['2027-02-22','12:25–14:00','Trein Blackpool North → Manchester Airport','Voorlopig'],['2027-02-22','17:25–19:50','KL1036 Manchester → Amsterdam','Bevestigd']];
+const artists=[['Paul Brook','Lezing',7854],['Daniel Garcia','Lezing / World Close-Up Show',7860],['Eric Jones','Lezing / show',7871],['John Guastaferro','Lezing / World Close-Up Show',7874],['Kay La Ferrera','Sunday Night Gala Show',7879],['Eric Leclerc','Family Entertainer of the Year',7864]];
+// v1.8: BMC-nieuws als afzonderlijke records in de bestaande Firebase-documenten.
+const NEWS_SCHEMA='bmc-updates-v1';
+const NEWS_CATEGORIES={artiesten:'Artiesten',lezingen:'Lezingen en workshops',programma:'Programmawijzigingen',kaartverkoop:'Kaartverkoop'};
+const NEWS_LIMIT=250;
+let newsDraft='',newsImportOpen=false,newsUnreadOnly=false,newsMessage='',newsMessageKind='',newsRefreshing=false,newsLastRefresh='';
+function newsDate(s){return typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s}
+function newsTimestamp(s){
+ if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/.test(s)||!newsDate(s.slice(0,10))||!Number.isFinite(Date.parse(s)))return '';
+ return new Date(s).toISOString();
+}
+function newsText(v,max,label,required=true){
+ if(v==null&&!required)return '';
+ if(typeof v!=='string'||(required&&!v.trim())||v.trim().length>max)throw Error(label+' ontbreekt of is te lang (maximaal '+max+' tekens).');
+ return v.trim();
+}
+function newsURL(s){
+ const v=newsText(s,500,'Bronlink');
+ let u;try{u=new URL(v)}catch{throw Error('Ongeldige bronlink.')}
+ if(u.protocol!=='https:'||u.username||u.password)throw Error('Gebruik een geldige HTTPS-bronlink zonder inloggegevens.');
+ return u.href;
+}
+function newsEntry(v,defaultDate){
+ if(!v||typeof v!=='object'||Array.isArray(v)||!Object.hasOwn(NEWS_CATEGORIES,v.category))throw Error('Onbekende categorie. Gebruik artiesten, lezingen, programma of kaartverkoop.');
+ let firstSeen=v.firstSeen??defaultDate;
+ if(!newsDate(firstSeen))throw Error('Ongeldige datum van eerste waarneming (YYYY-MM-DD).');
+ if(v.publishedAt!=null&&!newsDate(v.publishedAt))throw Error('Ongeldige aankondigingsdatum (YYYY-MM-DD of null).');
+ return {category:v.category,title:newsText(v.title,160,'Titel'),summary:newsText(v.summary,1000,'Wijziging'),publishedAt:v.publishedAt??null,firstSeen,sourceUrl:newsURL(v.sourceUrl),impact:newsText(v.impact,350,'Reisimpact',false)};
+}
+// Dezelfde inhoud krijgt dezelfde sleutel, onafhankelijk van importdatum of bronkanaal.
+function newsId(v){
+ const n=s=>s.normalize('NFC').replace(/\s+/g,' ').trim().toLocaleLowerCase('nl');
+ const t=JSON.stringify([v.category,n(v.title),n(v.summary)]);
+ let a=2166136261,b=0x9e3779b9;
+ for(let i=0;i<t.length;i++){a=Math.imul(a^t.charCodeAt(i),16777619);b=Math.imul(b^t.charCodeAt(i),2246822519)}
+ return 'n'+(a>>>0).toString(16).padStart(8,'0')+(b>>>0).toString(16).padStart(8,'0');
+}
+function cleanNewsMap(m){
+ const out={};
+ for(const [id,v] of Object.entries(m||{}).sort(([a],[b])=>a.localeCompare(b)))try{
+  const item=newsEntry(v);if(id===newsId(item))out[id]=item;
+ }catch{}
+ return out;
+}
+function cleanNewsRead(m){
+ const out={};for(const [id,v] of Object.entries(m||{}).sort(([a],[b])=>a.localeCompare(b)))if(/^n[0-9a-f]{16}$/.test(id)&&v===true)out[id]=true;return out;
+}
+function cleanNewsChecks(m){
+ const out={};for(const [id,v] of Object.entries(m||{}).sort(([a],[b])=>a.localeCompare(b))){const t=newsTimestamp(v);if(t&&id==='c'+Date.parse(t))out[id]=t}return out;
+}
+// Geërfde beginsituatie uit v1.7; geen verzonnen publicatiedata of nieuwe aankondigingen.
+const legacyNews=Object.fromEntries(artists.map(a=>{
+ const v=newsEntry({category:'artiesten',title:a[0],summary:a[1],publishedAt:null,firstSeen:'2026-12-11',sourceUrl:'https://www.blackpoolmagicconvention.com/upcoming/?bmc_artist='+a[2]});
+ return [newsId(v),v];
+}));
+function allNews(){return {...legacyNews,...cleanNewsMap(state.bmcNews)}}
+function unreadNews(id){return !Object.hasOwn(legacyNews,id)&&state.bmcNewsRead?.[id]!==true}
+function countUnreadNews(){return Object.keys(allNews()).filter(unreadNews).length}
+function updateNewsTab(){
+ const b=document.querySelector('nav button[data-tab="BMC-updates"]');if(b){const n=countUnreadNews();b.textContent='BMC-updates'+(n?' ('+n+')':'');}
+}
+function displayNewsDate(s){return newsDate(s)?s.split('-').reverse().join('-'):'onbekend'}
+function displayNewsTime(s){
+ try{return new Intl.DateTimeFormat('nl-NL',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Amsterdam'}).format(new Date(s))}catch{return 'onbekend'}
+}
+function latestNewsCheck(){return Object.values(cleanNewsChecks(state.bmcNewsChecks)).sort().at(-1)||''}
+function setNewsMessage(s,kind='ok'){newsMessage=s;newsMessageKind=kind;if(tab==='BMC-updates')render()}
+function markNewsRead(id){
+ if(!Object.hasOwn(allNews(),id)||!unreadNews(id))return;
+ state.bmcNewsRead={...cleanNewsRead(state.bmcNewsRead),[id]:true};save();render();
+}
+function markAllNewsRead(){
+ const read=cleanNewsRead(state.bmcNewsRead);
+ for(const id of Object.keys(allNews()))if(unreadNews(id))read[id]=true;
+ state.bmcNewsRead=read;save();render();
+}
+function newsPage(){
+ const list=Object.entries(allNews()).sort((a,b)=>b[1].firstSeen.localeCompare(a[1].firstSeen)||a[1].title.localeCompare(b[1].title,'nl'));
+ const unread=countUnreadNews(),checked=latestNewsCheck();
+ let h=`<div class="news-toolbar"><button type="button" onclick="refreshNews()" ${newsRefreshing?'disabled':''}>${newsRefreshing?'Bezig…':'🔄 Vernieuwen'}</button><button type="button" onclick="newsImportOpen=!newsImportOpen;render()" aria-expanded="${newsImportOpen}">📥 Importeren</button></div>
+ <div class="news-meta"><b>Laatste geïmporteerde controle:</b> ${checked?esc(displayNewsTime(checked)):'11-12-2026 (beginsituatie v1.7)'}${newsLastRefresh?'<br>Firebase vernieuwd: '+esc(displayNewsTime(newsLastRefresh)):''}<br>${list.length} berichten · ${unread} ongelezen</div>
+ ${newsMessage?`<p class="news-feedback ${newsMessageKind==='error'?'news-error':''}" role="status">${esc(newsMessage)}</p>`:''}`;
+ if(newsImportOpen)h+=`<section class="news-import"><h3>BMC-updates importeren</h3><p>Kies het JSON-bestand uit de BMC-controletaak of plak de JSON hieronder. Bestaande berichten blijven behouden. Importeer na de eerste succesvolle Firebase-verbinding als je al cloudgegevens hebt.</p><label>JSON-bestand <input type="file" id="newsFile" accept=".json,application/json" onchange="importNewsFile(this)"></label><label>Of plak JSON<textarea id="newsPaste" class="news-paste" placeholder="Plak de JSON hier…" oninput="newsDraft=this.value">${esc(newsDraft)}</textarea></label><div class="line"><button type="button" onclick="importNewsText(newsDraft)">JSON verwerken</button><button type="button" onclick="downloadNewsTemplate()">Leeg JSON-sjabloon</button></div></section>`;
+ h+=`<div class="news-toolbar news-filters"><label><input type="checkbox" ${newsUnreadOnly?'checked':''} onchange="newsUnreadOnly=this.checked;render()"> Alleen ongelezen</label><button type="button" onclick="markAllNewsRead()" ${unread?'':'disabled'}>Alles gelezen</button></div>`;
+ for(const [cat,label] of Object.entries(NEWS_CATEGORIES)){
+  const rows=list.filter(([id,v])=>v.category===cat&&(!newsUnreadOnly||unreadNews(id)));
+  if(newsUnreadOnly&&!rows.length)continue;
+  h+=`<h3 class="news-heading">${label} <small>(${rows.length})</small></h3>`;
+  if(!rows.length){h+='<p class="news-empty">Geen berichten.</p>';continue}
+  for(const [id,v] of rows){
+   const fresh=unreadNews(id);
+   h+=`<article class="news-article ${fresh?'news-unread':''}"><div class="news-title"><b>${esc(v.title)}</b>${fresh?'<span class="news-badge">Nieuw</span>':''}</div><p>${esc(v.summary)}</p><small>Eerste waarneming: ${displayNewsDate(v.firstSeen)} · Aangekondigd: ${displayNewsDate(v.publishedAt)}</small>${v.impact?`<p class="news-impact"><b>Reisimpact:</b> ${esc(v.impact)}</p>`:''}<div class="line news-links"><a href="${esc(v.sourceUrl)}" target="_blank" rel="noopener noreferrer">Bron openen</a>${fresh?`<button type="button" onclick="markNewsRead('${id}')">Gelezen</button>`:''}</div></article>`;
+  }
+ }
+ if(newsUnreadOnly&&!unread)h+='<p>Geen ongelezen berichten.</p>';
+ h+='<p><a href="https://www.blackpoolmagicconvention.com/upcoming/" target="_blank" rel="noopener noreferrer">Actueel officieel programma</a></p><p><a href="https://chatgpt.com/space/page_be36e3a737f4819184d31c72c4c3f889">Mijn actuele BMC-logboek</a></p>';
+ return h;
+}
+function parseNewsBatch(text){
+ if(typeof text!=='string'||text.length>500000)throw Error('JSON is te groot (maximaal 500 kB).');
+ let raw=text.replace(/^\uFEFF/,'').trim();
+ // Direct vanuit ChatGPT gekopieerde JSON-codeblokken accepteren.
+ if(/^\x60{3}(?:json)?\s/i.test(raw)&&/\x60{3}$/.test(raw))raw=raw.replace(/^\x60{3}(?:json)?\s*/i,'').replace(/\s*\x60{3}$/,'');
+ let b;try{b=JSON.parse(raw)}catch{throw Error('Ongeldige JSON. Kopieer het volledige JSON-bestand of codeblok.')}
+ if(!b||b.schema!==NEWS_SCHEMA||!Array.isArray(b.updates))throw Error('Dit is geen BMC-updatesbestand (schema '+NEWS_SCHEMA+').');
+ const checkedAt=newsTimestamp(b.checkedAt);
+ if(!checkedAt)throw Error('checkedAt ontbreekt of heeft geen geldige datum, tijd en tijdzone.');
+ if(b.updates.length>NEWS_LIMIT)throw Error('Maximaal '+NEWS_LIMIT+' berichten per import.');
+ const date=b.checkedAt.slice(0,10);
+ const updates=b.updates.map((v,i)=>{try{return newsEntry(v,date)}catch(e){throw Error('Bericht '+(i+1)+': '+e.message)}});
+ if(updates.some(v=>v.firstSeen>date||v.publishedAt&&v.publishedAt>date))throw Error('Een bericht heeft een datum na de controledatum.');
+ return {checkedAt,updates};
+}
+function importNewsText(text){
+ try{
+  const batch=parseNewsBatch(text),stored=cleanNewsMap(state.bmcNews),existing={...legacyNews,...stored};
+  let added=0,duplicates=0;
+  for(const v of batch.updates){
+   const id=newsId(v);
+   if(Object.hasOwn(existing,id)){duplicates++;continue}
+   existing[id]=stored[id]=v;added++;
+  }
+  if(Object.keys(stored).length>NEWS_LIMIT)throw Error('De nieuwshistorie is vol ('+NEWS_LIMIT+' berichten). Er is niets gewijzigd.');
+  const checks=cleanNewsChecks(state.bmcNewsChecks);checks['c'+Date.parse(batch.checkedAt)]=batch.checkedAt;
+  if(Object.keys(checks).length>500)throw Error('De controlehistorie is vol. Er is niets gewijzigd.');
+  state.bmcNews=stored;state.bmcNewsChecks=checks;
+  save();newsDraft='';newsImportOpen=false;
+  setNewsMessage(added+' nieuw, '+duplicates+' reeds aanwezig. Lokaal opgeslagen; Firebase-status staat bovenaan.');
+ }catch(e){setNewsMessage('Import afgebroken: '+e.message,'error')}
+}
+async function importNewsFile(input){
+ const f=input.files?.[0];if(!f)return;
+ try{if(f.size>500000)throw Error('Maximaal 500 kB.');const text=await f.text();newsDraft=text;importNewsText(text)}catch(e){setNewsMessage('Bestand niet ingelezen: '+e.message,'error')}
+}
+function downloadNewsTemplate(){
+ download(JSON.stringify({schema:NEWS_SCHEMA,checkedAt:new Date().toISOString(),updates:[]},null,2),'BMC_updates_sjabloon.json','application/json');
+}
+async function refreshNews(){
+ if(newsRefreshing)return;
+ if(!currentUser||!ref||!cloudReady||cloudMeta.binding!==currentConfig.projectId+'|'+currentUser.uid){
+  $('cloudRetry').click();setNewsMessage('Firebase is nog niet verbonden. Log zo nodig in; updates worden automatisch opgehaald zodra de verbinding werkt.','error');return;
+ }
+ const run=epoch,documentRef=ref;newsRefreshing=true;setNewsMessage('Firebase wordt gecontroleerd…');
+ try{
+  const snapshot=await sdk.getDocFromServer(documentRef);
+  if(run!==epoch||ref!==documentRef){setNewsMessage('Firebase-account of verbinding is gewijzigd. Probeer opnieuw.','error');return}
+  if(!snapshot.exists())throw Error('BMC-document ontbreekt.');
+  applyCloud(snapshot.data());cloudOnline=true;statusPending();scheduleWrite();newsLastRefresh=new Date().toISOString();
+  const pending=Object.keys(cloudMeta.pending).length;
+  setNewsMessage(pending?'Firebase opgehaald; '+pending+' lokale wijziging(en) wachten nog op opslag.':'Firebase opgehaald. '+countUnreadNews()+' ongelezen bericht(en).');
+ }catch(e){setNewsMessage('Vernieuwen mislukt: '+(e.code||e.message)+'. De lokale berichten blijven beschikbaar.','error')}
+ finally{newsRefreshing=false;if(tab==='BMC-updates')render()}
+}
+
+const checks=['ETA controleren','Paspoort controleren','Schiphol-securitytijdslot reserveren vanaf 14 februari','Treintickets regelen','Busverbindingen controleren','Vliegtickets en bagage controleren','Conventieticket en gala controleren','Opladers meenemen'];
+let tab='Mijn reis',day='2027-02-18';const tabs=['Mijn reis','Kalender','Favorieten','BMC-updates','Checklist','Looplijst','Notities','Apple-notities','Wensenlijst','Instellingen'];$('nav').innerHTML=tabs.map(t=>t==='Apple-notities'?`<a class="btn apple-open" href="shortcuts://run-shortcut?name=BMC%20open">Apple-notities</a>`:`<button data-tab="${t}">${t}</button>`).join('');$('nav').onclick=e=>{if(e.target.dataset.tab){tab=e.target.dataset.tab;render()}};
+$('count').textContent=Math.max(0,Math.ceil((Date.UTC(2027,1,17)-Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()))/86400000))+' dagen tot vertrek';
+
+const dealers=[["MAGICBOX","ballroom","1","Empress Ballroom","https://magicbox.uk.com/"],["JOÃO MIRANDA MAGIC","ballroom","2","Empress Ballroom","https://joaomiranda.com/"],["ETIENNE PRADIER","ballroom","3","Empress Ballroom","https://www.etiennemagicshop.com/"],["JB MAGIC","ballroom","4","Empress Ballroom","https://www.markmasonsmagic.com/"],["Hide Project","ballroom","5","Empress Ballroom","https://hide-project.com/"],["WARPED MAGIC","ballroom","6","Empress Ballroom","https://warpedmagic.co.uk/"],["PAUL RICHARDS MAGIC","ballroom","7","Empress Ballroom","https://www.paulrichards.com/magicians-only.html"],["MASTER MIRACLES","ballroom","8","Empress Ballroom","https://www.master-miracles.com/"],["MAKE PLAYING CARDS.COM","ballroom","9","Empress Ballroom","https://www.makeplayingcards.com/"],["TRICK TRICK BOOM","ballroom","10","Empress Ballroom","https://tricktrickboom.com/"],["CHRIS RAWLINS","ballroom","11","Empress Ballroom","https://irememberthings.co.uk/"],["JOHNNY WONG COIN MAGIC","ballroom","12","Empress Ballroom","https://johnnywongmagic.wordpress.com/"],["HOCUS POCUS","ballroom","13","Empress Ballroom",""],["CASTLE MAGIC","ballroom","14","Empress Ballroom","https://castlemagicalservices.co.uk/"],["SELECT MAGIC BV","ballroom","15","Empress Ballroom","https://www.selectmagic.be/"],["RICHARD GRIFFIN PRODUCTIONS","ballroom","16","Empress Ballroom","https://www.richardgriffinproductions.com/"],["ILLUSIONCRAFT","ballroom","17","Empress Ballroom","https://www.illusioncraft.co.uk/"],["ALBION MAGIC","ballroom","18","Empress Ballroom","https://www.albionmagiccompany.co.uk/"],["BALLOON ART WHOLESALE","ballroom","19","Empress Ballroom","https://balloonartwholesale.co.uk/"],["DISCOUNT MAGIC","ballroom","20","Empress Ballroom","https://www.discountmagic.co.uk/"],["TWISTER MAGIC","ballroom","21","Empress Ballroom","https://twistermagic.com/"],["IN THE AIR","ballroom","22","Empress Ballroom","https://in-the-air.be/"],["TRUST MAGIC","ballroom","23","Empress Ballroom","https://trustmagicshop.com/"],["Mario Morris - The School of Busking","ballroom","24","Empress Ballroom","https://www.mariomorris.co.uk/"],["MS MAGIC","ballroom","25","Empress Ballroom","https://www.magiclismstore.com/"],["OJ MAGIC","ballroom","26","Empress Ballroom",""],["GEEK JOHN MAGIC","ballroom","27","Empress Ballroom","https://geekjohn.com/"],["METAL WRITING","ballroom","28","Empress Ballroom","https://www.metalwriting.com/"],["PLAYTIME BALLOONS LTD","ballroom","29","Empress Ballroom","https://www.playtimeballoons.co.uk/"],["ALAKAZAM","ballroom","30","Empress Ballroom","https://alakazam.co.uk/"],["LA SERVENTE MAGIC SHOP","ballroom","31","Empress Ballroom","https://laservente.it/"],["MARIO MAGIC","ballroom","32","Empress Ballroom",""],["MERLINS OF WAKEFIELD","ballroom","33","Empress Ballroom","https://www.merlinswakefield.com/"],["CARD SHARK","ballroom","34","Empress Ballroom","https://card-shark.de/"],["JL MAGIC KOREA","ballroom","35","Empress Ballroom","https://m.jlmagic.co.kr/"],["Magic 007","ballroom","36","Empress Ballroom",""],["DIVI Magic","ballroom","37","Empress Ballroom","https://www.facebook.com/divimagicshop"],["DEAD REBEL","ballroom","38","Empress Ballroom","https://linktr.ee/deadrebelmagic"],["BIGBLIND MEDIA","ballroom","39","Empress Ballroom","https://bigblindmedia.com/"],["Magic Diamond","ballroom","40","Empress Ballroom","https://www.magicdiamondstore.com/"],["WOOD WIZARD","ballroom","41","Empress Ballroom","https://www.thewoodwizard.co.uk/"],["ABRACIRCLE","ballroom","42","Empress Ballroom","https://abracircle.website/blackpool-2027-promo"],["Available","ballroom","43","Empress Ballroom",""],["PATRICK PAGE MAGIC LTD","ballroom","44","Empress Ballroom","https://patrickpagemagic.co.uk/"],["APRENDEMAGIA","ballroom","45","Empress Ballroom","https://www.aprendemagia.cl/"],["MYSTERIES MAGIC","ballroom","46","Empress Ballroom",""],["Magic Pro Ideas","ballroom","47","Empress Ballroom","https://magicproideas.com/"],["MINDFX","ballroom","48","Empress Ballroom","https://www.mindfx.co.uk/"],["GINGER EFFECTS","ballroom","49","Empress Ballroom","https://gingereffects.com/"],["HENRY EVANS","ballroom","50","Empress Ballroom","https://henryevansmagic.com/"],["TANGO MAGIC","ballroom","51","Empress Ballroom","https://tangomagic.com/"],["Marvelous FX","ballroom","52","Empress Ballroom","https://marvelous-fx.com/"],["JOKER MAGIC","ballroom","53","Empress Ballroom","https://www.jokermagic.com/en"],["MAGIC MONTHLY LTD","ballroom","54","Empress Ballroom","https://edgyspark.gumroad.com/l/lytsv"],["JONATHAN LEVIT PRESENTS","ballroom","55","Empress Ballroom","https://twistingtheaces.com/"],["Conjuring Lab","ballroom","56","Empress Ballroom","https://conjuringlab.com/"],["Magic Workshop","ballroom","57","Empress Ballroom","https://www.magicworkshop.de/"],["LEVIATHAN PROPS","ballroom","58","Empress Ballroom","https://www.leviathanprops.co.uk/"],["JEIMIN","ballroom","59","Empress Ballroom","https://edumagic.wixsite.com/jeimin/resume"],["O'BRIEN MAGIC","ballroom","60","Empress Ballroom","https://www.obrienmagic.com/magic-shop.html"],["KOVARI MAGIC","ballroom","61","Empress Ballroom","https://topsecretmagic.co.uk/kovari/"],["ASTOR MAGIC","ballroom","62","Empress Ballroom","https://www.astormagic.com/"],["CLIMAX MAGIC","ballroom","63","Empress Ballroom","https://magie-climax.com/"],["MAGICCRAFTERS LLC","ballroom","64","Empress Ballroom","https://www.magiccrafter.com/"],["MAGICALLUSION","ballroom","65","Empress Ballroom",""],["NINJA +","ballroom","66","Empress Ballroom","https://www.professionalmagic.com/products"],["WOW MAKERS","ballroom","67","Empress Ballroom",""],["GRUM LEATHER CRAFT","ballroom","68","Empress Ballroom","https://www.grumleathercraft.com/"],["MAGICHISMES","ballroom","69","Empress Ballroom",""],["TCC MAGIC","ballroom","70","Empress Ballroom","https://tccmagic.com/"],["MAGIC DREAM","ballroom","71","Empress Ballroom","https://magicdream.fr/"],["RAZAMATZZ MAGIC","ballroom","72","Empress Ballroom","https://uk.linkedin.com/company/razamatazz-magic"],["COBRA MAGIC","ballroom","73","Empress Ballroom","https://www.cobra-magic.com/"],["PEGANI","ballroom","74","Empress Ballroom","https://www.pegani.dk/en"],["HANSON CHIEN","ballroom","75","Empress Ballroom","https://www.hanson-chien.com/"],["HENRY HARRIUS PRESENTS","ballroom","76","Empress Ballroom","https://hhpresents.com/"],["OCHIU MAGIC","ballroom","77","Empress Ballroom","https://ochiumagic.com/"],["VISUAL MAGIC STORE","ballroom","78","Empress Ballroom","https://visualmagicstore.com/"],["BREVIS MAGIC","ballroom","79","Empress Ballroom","https://brevismagic.com/"],["MGI MAGIC","ballroom","80","Empress Ballroom",""],["VELITH STUDIOS","ballroom","81","Empress Ballroom","https://velithstudios.com/"],["SIRUS MAGIC","ballroom","82","Empress Ballroom",""],["PROPDOG LTD","ballroom","83","Empress Ballroom","https://www.propdog.co.uk/"],["DTRIK","ballroom","84","Empress Ballroom","https://dtrik-the-magic-of-wayne-dobson.myshopify.com/"],["TREVOR DUFFY","ballroom","85","Empress Ballroom",""],["PENGUIN MAGIC","ballroom","86","Empress Ballroom","https://www.penguinmagic.com/"],["KREIS CORP","ballroom","87","Empress Ballroom",""],["Gycklaren Magic Marketing AB","ballroom","88","Empress Ballroom","https://www.gycklaren.com/en"],["Magic Circle","horseshoe","1","Pavilion / Horseshoe","https://themagiccircle.co.uk/"],["IBM","horseshoe","2","Pavilion / Horseshoe","https://www.magician.org/"],["EQUITY","horseshoe","3","Pavilion / Horseshoe","https://www.equity.org.uk/"],["Stellar Magic","horseshoe","4","Pavilion / Horseshoe","https://stellarmagicshop.com/"],["MB MAGIC LTD","horseshoe","5","Pavilion / Horseshoe",""],["THE PRO MAGIC ACADEMY LTD","horseshoe","6","Pavilion / Horseshoe","https://www.promagicacademy.co.uk/"],["LOSANDER INC","horseshoe","7","Pavilion / Horseshoe","https://losander.me/"],["ILLUMINATI MAGIC","horseshoe","8","Pavilion / Horseshoe","https://www.illuminati-magic.com/"],["Ultimate Fire Products","horseshoe","9","Pavilion / Horseshoe","https://www.ultimatefireproducts.com/"],["DAVID KLEINER","horseshoe","10","Pavilion / Horseshoe",""],["Daniel Garcia","horseshoe","11","Pavilion / Horseshoe","https://garciamagic.com/"],["THOMAS MOORE CREATIONS","horseshoe","12","Pavilion / Horseshoe",""],["COMPACT ILLUSION","horseshoe","13","Pavilion / Horseshoe",""],["MAGIC WORLD LIMITED","horseshoe","14","Pavilion / Horseshoe","https://www.magicworld.co.uk/"],["NEO MAGIC","horseshoe","15","Pavilion / Horseshoe","https://www.neomagic.co.uk/"],["JAC UNDERMAGIC","horseshoe","16","Pavilion / Horseshoe","https://undermagic.com/en/"],["PITATA","horseshoe","17","Pavilion / Horseshoe","https://pitata.cn/"],["Imagine Workshop","horseshoe","18","Pavilion / Horseshoe",""],["HAKAN VAROL","horseshoe","19","Pavilion / Horseshoe","https://hakan-varol.de/"],["DV Magic","horseshoe","20","Pavilion / Horseshoe","https://dv-magic.com/"],["ASHTON CARTER MAGIC","horseshoe","21","Pavilion / Horseshoe","https://www.ashtoncartermagic.com/"],["IARVEL MAGIC","horseshoe","22","Pavilion / Horseshoe","https://www.iarvelmagic.com/"],["I-MAGIE-NE","horseshoe","23","Pavilion / Horseshoe",""],["THE SOCIETY OF AMERICAN MAGICIANS","horseshoe","24","Pavilion / Horseshoe","https://www.magicsam.com/"],["IMAYING","horseshoe","25","Pavilion / Horseshoe",""],["ULTRAMANTIC MAGIC","horseshoe","26","Pavilion / Horseshoe","https://ultramantic.com/"],["THE MAGIC EQUATION","horseshoe","27","Pavilion / Horseshoe","https://themagicequation.com/"],["SECRET TANNERY","horseshoe","28","Pavilion / Horseshoe","https://www.secrettannery.com/"],["NICHOLAS LAWRENCE","horseshoe","29","Pavilion / Horseshoe","https://nicholaspresents.com/"],["THOMAS BADAR","horseshoe","30","Pavilion / Horseshoe",""],["Magic Stuff","horseshoe","31","Pavilion / Horseshoe","https://newmagicstuff.com/"],["GENTLEMANS MAGIC","horseshoe","32","Pavilion / Horseshoe",""],["Plainsight","horseshoe","33","Pavilion / Horseshoe","https://plainsightmagic.com/"],["CCC - CUBES, COINS, CARDS","horseshoe","34","Pavilion / Horseshoe",""],["JAMIE WILLIAMS","horseshoe","35","Pavilion / Horseshoe","https://www.jamiewilliamsmagic.com/"],["MAGIC PROPS & ACCESSORIES","horseshoe","36","Pavilion / Horseshoe","https://magicprops.eu/"],["MIRAIKER’S WORLD OF PUPPETS","horseshoe","37","Pavilion / Horseshoe","https://miraiker.com/"],["Fedora Magic Co","horseshoe","38","Pavilion / Horseshoe","https://fedoramagic.co/"],["HIMITSU MAGIC","horseshoe","39","Pavilion / Horseshoe","https://www.himitsumagic.com.tw/en"],["BE AMAZED","horseshoe","40","Pavilion / Horseshoe",""],["CREACIONES MAGICAS","horseshoe","41","Pavilion / Horseshoe","https://www.tiendacreacionesmagicas.com/"],["MAGIC MUSEUM MYSTERO","horseshoe","42","Pavilion / Horseshoe","https://mystero.lv/en/"],["BRIGHT SPARK CREATIONS","horseshoe","43","Pavilion / Horseshoe",""],["ELIAS D’ SASTRE","horseshoe","44","Pavilion / Horseshoe","https://www.eliasdsastre.com/tienda"],["ABRACADABRA MAGIC SHOP","horseshoe","45","Pavilion / Horseshoe","https://www.abracadabra.be/"],["DARK MATTER PUPPETS","horseshoe","46","Pavilion / Horseshoe",""],["ILLUSION DESIGN / GUY BARRET","horseshoe","47","Pavilion / Horseshoe","https://guybarrettillusiondesign.com/"],["TRICKED","horseshoe","48","Pavilion / Horseshoe","https://www.trickedmagic.com/"],["OSCAR DE LA TORRE CABALLERO","horseshoe","49","Pavilion / Horseshoe","https://magiaoscardelatorre.com/"],["HANDMADE MANUFACTURER","horseshoe","50","Pavilion / Horseshoe","https://www.handmademanufacturer.com/"],["LE PRESTI","horseshoe","51","Pavilion / Horseshoe","https://lepresti.fr/boutique/"],["LE CABINET D’ILLUSIONS","horseshoe","52","Pavilion / Horseshoe","https://shop.lecabinetdillusions.fr/en/"],["EUREKA PROD","horseshoe","53","Pavilion / Horseshoe","https://www.eureka-prod.com/"],["THE MAGIC OF MICHAEL P LAIR","horseshoe","54","Pavilion / Horseshoe","https://www.lairmagic.com/"],["JT MAGIC","horseshoe","55","Pavilion / Horseshoe",""],["MARIANO GONI MAGIC","horseshoe","56","Pavilion / Horseshoe","https://web.marianogoni.com/shop"],["BAOGO MAGIC","horseshoe","57","Pavilion / Horseshoe",""],["LA MAGIA DE HOY SL","horseshoe","58","Pavilion / Horseshoe","https://lamagiadehoy.com/"],["Dual Magic","horseshoe","59","Pavilion / Horseshoe","https://www.dualmagic.fr/"],["WALKABOUT PUPPETS","horseshoe","60","Pavilion / Horseshoe","https://www.walkaboutpuppets.com/"],["Nikhils Magic Shop","horseshoe","61","Pavilion / Horseshoe","https://www.nikhilsmagicshop.com/"],["Jak Magic","horseshoe","62","Pavilion / Horseshoe","https://jakmagic.com/"],["Down and Out Magic","horseshoe","63","Pavilion / Horseshoe","https://downandoutmagic.com/"],["Storm Creative","horseshoe","64","Pavilion / Horseshoe",""],["Gabor Nemeth","horseshoe","65","Pavilion / Horseshoe",""],["LEMAN CRAFT","horseshoe","66","Pavilion / Horseshoe","https://www.lemancraft.ch/"],["DECEPTIVE SECRETS","horseshoe","67","Pavilion / Horseshoe","https://www.deceptive-secrets.co.uk/"],["TRISTAN MAGIC","horseshoe","68","Pavilion / Horseshoe","https://tristanmagic.com/"],["ZALE BOND MAGIC","horseshoe","69","Pavilion / Horseshoe","https://www.zalebond.com/"],["CARTAMUNDI UK","horseshoe","70","Pavilion / Horseshoe","https://cartamundi.com/en/games-and-print-services-cartamundi-uk/"],["Red Dragon Magic","horseshoe","71","Pavilion / Horseshoe","https://reddragonmagic.co.uk/"],["WONDER MAKERS","horseshoe","72","Pavilion / Horseshoe","https://wondermakers.shop/"],["Dark Artefacts","horseshoe","73","Pavilion / Horseshoe","https://darkartefacts.com/"],["TEJINAYA","horseshoe","74","Pavilion / Horseshoe","https://www.tejinaya.com/"],["PAUL MAGIE","horseshoe","75","Pavilion / Horseshoe","https://paulmagie.fr/"],["ILLUWIZARD PRESENTS","horseshoe","76","Pavilion / Horseshoe","https://illuwizardpresents.com/"],["V2 Magic Shop","horseshoe","77","Pavilion / Horseshoe","https://v2magicshop.in/"],["ARCANE WARES","balcony","1","Balcony",""],["TENYO","balcony","2","Balcony","https://tenyo.store/en-us"],["GUSTAVO RALEY MAGIC INNOVATION","balcony","3","Balcony","https://www.gustavoraley.com/en/"],["WORLD MAGIC SHOP","balcony","4","Balcony","https://www.worldmagicshop.com/"],["MS51.COM","balcony","5","Balcony",""],["SILLY MAGIC. COM","balcony","6","Balcony","https://sillymagic.com/"],["SYNPRAX","balcony","7","Balcony",""],["DICAPELLI WOODCRAFT","balcony","8","Balcony",""],["TUNNEL VISION","balcony","9","Balcony",""],["Gee Magic","balcony","10","Balcony","https://www.geemagic.com/"],["Paddle Move","balcony","11","Balcony",""],["GIGGIO","balcony","12","Balcony","https://www.getgiggio.com/"],["THE SCARBOROUGH JOKE & MAGIC SHOP","balcony","13","Balcony","https://scarboroughjokeshop.com/"],["Leonardo arvelaez","balcony","14","Balcony",""],["BARGAIN MAGIC BOOKS","balcony","15","Balcony",""],["MAGIE FACTORY","balcony","16","Balcony","https://magie-factory.fr/"],["JeanLuc Bertrand","balcony","17","Balcony","https://close-up-magic.com/?lang=en"],["SOLO","balcony","18","Balcony",""],["MJ PRODUCTION","balcony","19","Balcony","https://www.mjpro.co.kr/"],["IM / WOOKIE","balcony","20","Balcony",""],["FIGARO MAGIC SHOP","balcony","21","Balcony","https://www.figarobuveszbolt.hu/"],["ROOM ONE CARDS","balcony","22","Balcony","https://roomonecards.com/"],["YEONG MAGIC","balcony","23","Balcony",""],["MAGIC'S EXPRESS","balcony","24","Balcony","https://magicsexpress.com/shop/"],["ILLUSIONARY","balcony","25","Balcony","https://illusionary.co/"],["AUDIENCE WONDERLAND","balcony","26","Balcony","https://audiencewonderland.com/"],["Hypothesis, Magic","balcony","27","Balcony","https://hypothesismagic.com/"],["BLACK BOX MAGIC","balcony","28","Balcony","https://blackboxmagic.shop/"],["CS MAGIC","balcony","29","Balcony","https://www.csmagic.co.uk/"],["THE CHAPTER 19","balcony","30","Balcony",""],["ZH Magic","balcony","31","Balcony",""],["808 MAGIC STORE","balcony","32","Balcony","https://www.shop2000.com.tw/808magicstore/home"],["ALAN WONG MAGIC","balcony","33","Balcony",""],["CREATIVITY LAB","balcony","34","Balcony Rooms","https://www.creativitylabmagic.com/"],["ANDREA ROMANZI","balcony","35","Balcony Rooms","https://www.andrearomanzi.it/"],["ARRON JONES (ARTISTE)","balcony","36","Balcony Rooms","https://www.arronjones.co.uk/"],["LEVITA SA","balcony","37","Balcony Rooms","https://levita-magic.com/"],["BACON MAGIC","balcony","38","Balcony Rooms","https://baconmagic.shop/"],["SUN PRODUCTION","balcony","39","Balcony Rooms","https://sun-production.com/"],["Yao Magic","balcony","40","Balcony Rooms","https://yaomagic.com/"],["THE MAGICIAN CLUB","balcony","41","Balcony Rooms","https://themagician.club/"],["TONI HELLSTRÖM","balcony","42","Balcony Rooms",""],["PHILL SMITH CREATIVE LTD","balcony","43","Balcony Rooms","https://phillsmithcreative.com/"],["SNACK FACTORY","balcony","44","Balcony Rooms",""],["3 MONKEYS","balcony","45","Balcony Rooms","https://3monkeys-publishing.com/"]].map((v,i)=>({id:JSON.stringify(v.slice(0,4)),index:i,values:v.slice(0,4),url:v[4]}));
+const dealerCols=['Dealer','Area','Standnummer','Zaal','Te bezoeken','Bezocht'];
+let dealerSort=0,dealerAsc=true,dealerQuery='',dealerFilter='all';
+const dealerCollator=new Intl.Collator('nl',{numeric:true,sensitivity:'base'});
+function dealerFlags(d){return state.dealerStatus[d.id]||{}}
+function dealerPage(){
+ return `<div class="dealer-controls">
+ <label>Zoeken<input id="dealerQuery" type="search" placeholder="Dealer, zaal of stand…" value="${esc(dealerQuery)}" oninput="dealerQuery=this.value;renderDealerRows()"></label>
+ <label>Sorteren op<select id="dealerSortSelect" onchange="chooseDealerSort(Number(this.value))">${dealerCols.map((c,i)=>i===1?'':`<option value="${i}" ${dealerSort===i?'selected':''}>${c}</option>`).join('')}</select></label>
+ <label>Volgorde<select id="dealerOrderSelect" onchange="dealerAsc=this.value==='asc';renderDealerRows()"><option value="asc" ${dealerAsc?'selected':''}>Oplopend</option><option value="desc" ${!dealerAsc?'selected':''}>Aflopend</option></select></label>
+ <label>Toon<select onchange="dealerFilter=this.value;renderDealerRows()">${[['all','Alle dealers'],['planned','Te bezoeken'],['visited','Bezocht'],['todo','Nog te bezoeken']].map(([v,n])=>`<option value="${v}" ${dealerFilter===v?'selected':''}>${n}</option>`).join('')}</select></label>
+ </div><div class="line dealer-quick"><button type="button" id="sortPlanned" onclick="chooseDealerSort(4)">Te bezoeken bovenaan</button><button type="button" id="sortVisited" onclick="chooseDealerSort(5)">Bezocht bovenaan</button></div><div class="dealer-count" id="dealerCount" aria-live="polite"></div><div class="dealer-table-wrap">
+ <table class="dealer-table"><thead><tr id="dealerHead"></tr></thead><tbody id="dealerRows"></tbody></table></div>`;
+}
+function chooseDealerSort(i){dealerSort=i;dealerAsc=i<4;renderDealerRows()}
+function sortDealer(i){if(dealerSort===i){dealerAsc=!dealerAsc;renderDealerRows()}else chooseDealerSort(i)}
+function renderDealerRows(){
+ if(!$('dealerRows'))return;
+ $('dealerSortSelect').value=String(dealerSort);
+ $('dealerOrderSelect').value=dealerAsc?'asc':'desc';
+ $('sortPlanned').setAttribute('aria-pressed',String(dealerSort===4&&!dealerAsc));
+ $('sortVisited').setAttribute('aria-pressed',String(dealerSort===5&&!dealerAsc));
+ const query=dealerQuery.trim().toLocaleLowerCase('nl');
+ const items=dealers.filter(d=>{
+  const f=dealerFlags(d);
+  return (!query||d.values.some(v=>v.toLocaleLowerCase('nl').includes(query))) &&
+  (dealerFilter==='all'||dealerFilter==='planned'&&f.planned||dealerFilter==='visited'&&f.visited||dealerFilter==='todo'&&f.planned&&!f.visited);
+ }).sort((a,b)=>{
+  const k=dealerSort;
+  const cmp=k<4?dealerCollator.compare(a.values[k],b.values[k]):Number(!!dealerFlags(a)[k===4?'planned':'visited'])-Number(!!dealerFlags(b)[k===4?'planned':'visited']);
+  return (dealerAsc?cmp:-cmp)||(k>=4?dealerCollator.compare(a.values[0],b.values[0]):0)||a.index-b.index;
+ });
+ $('dealerHead').innerHTML=dealerCols.map((c,i)=>i===1?'':(i===4?'<th scope="col">URL</th>':'')+`<th scope="col" aria-sort="${dealerSort===i?(dealerAsc?'ascending':'descending'):'none'}"><button type="button" onclick="sortDealer(${i})">${c}${dealerSort===i?(dealerAsc?' ▲':' ▼'):''}</button></th>`).join('');
+ $('dealerCount').textContent=`${items.length} van ${dealers.length} dealers · ${dealers.filter(d=>dealerFlags(d).planned&&!dealerFlags(d).visited).length} nog te bezoeken · ${dealers.filter(d=>dealerFlags(d).visited).length} bezocht`;
+ $('dealerRows').innerHTML=items.map(d=>{
+  const f=dealerFlags(d);
+  return `<tr class="${f.visited?'visited':f.planned?'planned':''}"><td class="dealer-name">${esc(d.values[0])}</td><td><span class="dealer-mobile-label">Stand: </span>${esc(d.values[2])}</td><td>${esc(d.values[3])}</td><td class="dealer-url">${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" aria-label="Website: ${esc(d.values[0])}" title="${esc(d.url)}">Website</a>`: '<span aria-label="Geen URL beschikbaar">—</span>'}</td>${['planned','visited'].map((k,i)=>`<td><label class="dealer-check"><input type="checkbox" aria-label="${dealerCols[i+4]}: ${esc(d.values[0])}" ${f[k]?'checked':''} onchange="setDealerFlag(${d.index},'${k}',this.checked)"><span class="dealer-mobile-label">${dealerCols[i+4]}</span></label></td>`).join('')}</tr>`;
+ }).join('')||'<tr><td colspan="6">Geen dealers gevonden.</td></tr>';
+}
+function setDealerFlag(i,k,checked){
+ const d=dealers[i];if(!d||!['planned','visited'].includes(k))return;
+ state.dealerStatus[d.id]={...dealerFlags(d),[k]:checked};save();renderDealerRows();
+}
+
+function render(){updateNewsTab();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));let h=`<h2>${tab}</h2>`;
+if(tab==='Mijn reis'){h+='<p>17–22 februari 2027 • Alle reistijden lokaal.</p><p>Heen: bus 340 en 180/181 naar Schiphol (voorlopig). Terug: bus 180/181 en 340.</p>'+trip.map(r=>`<article><b>${r[0]} · ${r[1]}</b><p>${r[2]}</p><small>${r[3]}</small></article>`).join('')+'<p>Treinalternatieven heen: 11:48 of 12:48; terug: 12:55. Controleer actuele tijden.</p>';h+='<a class="btn" href="shortcuts://run-shortcut?name=BMC%20open">Mijn Apple-notities</a>'}
+if(tab==='Kalender'||tab==='Favorieten'){if(tab==='Kalender')h+=`<label>Dag <select id="day" onchange="day=this.value;render()">${[17,18,19,20,21,22].map(d=>`<option value="2027-02-${d}" ${day.endsWith(d)?'selected':''}>${d} februari</option>`).join('')}</select></label><p>Programmatijden in Britse tijd. Voeg bevestigde activiteiten zelf toe.</p><form id="eventform"><label>Naam <input name="title" required></label><label>Soort <select name="type"><option>Lezing</option><option>Show</option><option>Workshop</option><option>Persoonlijk</option></select></label><label>Begin <input name="start" type="time" required> Eind <input name="end" type="time" required></label><label>Zaal <input name="room"></label><button>Toevoegen</button></form>`;let ev=state.events.filter(e=>tab==='Favorieten'?e.fav:e.date===day).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));h+=`<p><button onclick="exportICS(${tab==='Favorieten'})">Exporteer ${tab==='Favorieten'?'favorieten':'dag'} naar agenda (.ics)</button></p>`;h+=ev.length?'':'<p>Nog geen activiteiten met bevestigde tijden ingevoerd.</p>';for(let e of ev){let clash=state.events.some(x=>x.id!==e.id&&x.date===e.date&&x.start<e.end&&x.end>e.start);h+=`<article><b>${esc(e.date)} ${esc(e.start)}–${esc(e.end)} · ${esc(e.title)}</b><p>${esc(e.type)} · ${esc(e.room)}</p>${clash?'<p class="warn">Overlappende activiteit!</p>':''}<div class="line"><button onclick="favorite('${e.id}')">${e.fav?'★':'☆'} Favoriet</button><button onclick="exportICS(false,'${e.id}')">ICS</button><button onclick="removeEvent('${e.id}')">Verwijder</button></div></article>`}}
+if(tab==='BMC-updates')h+=newsPage();
+if(tab==='Looplijst')h+=dealerPage();
+if(tab==='Checklist')h+=checks.map((c,i)=>`<label><input type="checkbox" ${state.checks[i]?'checked':''} onchange="state.checks[${i}]=this.checked;save()"> ${c}</label>`).join('');
+if(tab==='Notities'||tab==='Wensenlijst'){let k=tab==='Notities'?'notes':'wish';h+=`<textarea placeholder="Schrijf hier…" oninput="state.${k}=this.value;save()">${esc(state[k])}</textarea><p>Wordt lokaal opgeslagen en bij verbinding gesynchroniseerd.</p>`}
+if(tab==='Instellingen')h+=`<label>Agenda-waarschuwing <select onchange="state.alarm=Number(this.value);save()">${[5,10,15,30,60].map(n=>`<option ${state.alarm===n?'selected':''}>${n}</option>`).join('')}</select> minuten vooraf</label><button onclick="download(JSON.stringify(state,null,2),'blackpool-backup.json','application/json')">Back-up exporteren</button><label>Back-up terugzetten <input type="file" accept=".json" onchange="restore(this)"></label><p>Gegevens en vinkjes blijven lokaal beschikbaar en worden via Firebase gesynchroniseerd. Maak een back-up voordat je browsergegevens wist. ICS-import en meldingen zijn afhankelijk van je agenda-app.</p>`;
+$('view').innerHTML=h;if(tab==='Looplijst')renderDealerRows();let f=$('eventform');if(f)f.onsubmit=e=>{e.preventDefault();let v=Object.fromEntries(new FormData(f));if(v.end<=v.start)return alert('Eindtijd moet na begintijd liggen.');state.events.push({...v,date:day,id:crypto.randomUUID?crypto.randomUUID():Date.now().toString(36),fav:false});save();render()}}
+function collectNotes(){let list=state.appleNotes.map((n,i)=>({name:$('name'+i).value.trim(),link:$('url'+i).value.trim()}));if(list.some(n=>!n.name||(n.link&&!validLink(n.link)))){alert('Vul een naam en een geldige link in.');return false}state.appleNotes=list;return true}function saveNotes(){if(collectNotes()){save();render()}}function addNote(){if(collectNotes()){state.appleNotes.push({name:'Nieuwe notitie',link:''});save();render()}}function deleteNote(i){if(collectNotes()&&confirm('Notitie uit de app verwijderen?')){state.appleNotes.splice(i,1);save();render()}}function favorite(id){let e=state.events.find(x=>x.id===id);e.fav=!e.fav;save();render()}function removeEvent(id){if(confirm('Activiteit verwijderen?')){state.events=state.events.filter(x=>x.id!==id);save();render()}}
+function download(s,n,t){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:t}));a.download=n;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+function restore(i){let f=i.files[0];if(!f)return;f.text().then(t=>{let v=JSON.parse(t);if(!Array.isArray(v.events)||!v.checks||!v.events.every(e=>/^[\w-]+$/.test(e.id)&&/^2027-02-(17|18|19|20|21|22)$/.test(e.date)&&/^\d\d:\d\d$/.test(e.start)&&/^\d\d:\d\d$/.test(e.end)))throw Error();if(v.link&&!validLink(v.link))throw Error();if(v.appleNotes!==undefined&&(!Array.isArray(v.appleNotes)||!v.appleNotes.every(n=>n&&typeof n.name==='string'&&typeof n.link==='string'&&(!n.link||validLink(n.link)))))throw Error();if(confirm('Huidige gegevens vervangen?')){state=v;migrate();render()}}).catch(()=>alert('Ongeldige back-up'))}
+function icsText(s){return String(s||'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}function exportICS(fav,id){let ev=state.events.filter(e=>id?e.id===id:fav?e.fav:e.date===day);if(!ev.length)return alert('Geen activiteiten om te exporteren.');let stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z');let lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//WHH//BMC 2027//NL','CALSCALE:GREGORIAN'];for(let e of ev){let dt=t=>e.date.replace(/-/g,'')+'T'+t.replace(':','')+'00Z';// Februari: Britse tijd = UTC.
+lines.push('BEGIN:VEVENT','UID:'+e.id+'@bmc2027','DTSTAMP:'+stamp,'DTSTART:'+dt(e.start),'DTEND:'+dt(e.end),'SUMMARY:'+icsText(e.title),'LOCATION:'+icsText(e.room),'DESCRIPTION:'+icsText(e.type),'BEGIN:VALARM','TRIGGER:-PT'+(Number(state.alarm)||15)+'M','ACTION:DISPLAY','DESCRIPTION:'+icsText(e.title),'END:VALARM','END:VEVENT')}lines.push('END:VCALENDAR');download(lines.join('\r\n')+'\r\n','blackpool.ics','text/calendar;charset=utf-8')}
+render();
+// Firebase-synchronisatie (v1.7). Eigen document, onafhankelijk van de testapp.
+const cloudKey='bmc2027-firebase-v1', configKey='WimsApps.FirebaseTest.config.v1';
+const migrationBackupKey='bmc2027-voor-firebase';
+const clone=v=>JSON.parse(JSON.stringify(v));
+let cloudMeta={binding:null,pending:{}};
+try{const m=JSON.parse(localStorage.getItem(cloudKey)||'null');if(m&&m.pending&&typeof m.pending==='object')cloudMeta=m}catch{}
+let sdk,auth,db,ref,unsubscribe,currentUser,currentConfig,cloudReady=false,cloudOnline=false,connecting=false,writing=false,writeTimer,epoch=0;
+let savedFlat;
+function own(o,k,v){Object.defineProperty(o,k,{value:v,enumerable:true,writable:true,configurable:true})}
+function slot(o,p,v){for(let i=0;i<p.length-1;i++){if(!Object.hasOwn(o,p[i])||!o[p[i]]||typeof o[p[i]]!=='object')own(o,p[i],{});o=o[p[i]]}own(o,p.at(-1),v)}
+function flatState(s){
+ const m={}; const add=(p,v)=>m[JSON.stringify(p)]=clone(v);
+ for(const k of ['notes','wish','alarm','appleNotes','shortcutMigration12'])if(s[k]!==undefined)add([k],s[k]);
+ for(const [k,v] of Object.entries(s.checks||{}))if(/^\d+$/.test(k))add(['checks',k],!!v);
+ for(const [id,v] of Object.entries(s.dealerStatus||{}))if(dealers.some(d=>d.id===id)&&v&&typeof v==='object')for(const k of ['planned','visited'])if(Object.hasOwn(v,k))add(['dealerStatus',id,k],!!v[k]);
+ for(const [id,v] of Object.entries(cleanNewsMap(s.bmcNews)))add(['bmcNews',id],v);
+ for(const [id,v] of Object.entries(cleanNewsRead(s.bmcNewsRead)))add(['bmcNewsRead',id],v);
+ for(const [id,v] of Object.entries(cleanNewsChecks(s.bmcNewsChecks)))add(['bmcNewsChecks',id],v);
+ for(const e of s.events||[])if(e&&typeof e.id==='string'&&/^[\w-]+$/.test(e.id))add(['eventsById',e.id],e);
+ return m;
+}
+function patchFrom(flat){const data={};for(const [k,v] of Object.entries(flat))slot(data,JSON.parse(k),v);return data}
+function stateFromCloud(d){
+ const result={events:[],checks:{},notes:'',wish:'',alarm:15,dealerStatus:{},appleNotes:defaultNames.map(name=>({name,link:shortcutLink(name)})),shortcutMigration12:true};
+ for(const k of ['notes','wish'])if(typeof d[k]==='string')result[k]=d[k];
+ if([5,10,15,30,60].includes(d.alarm))result.alarm=d.alarm;
+ if(Array.isArray(d.appleNotes)&&d.appleNotes.every(n=>n&&typeof n.name==='string'&&typeof n.link==='string'&&(!n.link||validLink(n.link))))result.appleNotes=d.appleNotes;
+ for(const [k,v] of Object.entries(d.checks||{}))if(/^\d+$/.test(k)&&typeof v==='boolean')result.checks[k]=v;
+ for(const dealer of dealers){const v=d.dealerStatus?.[dealer.id];if(v&&typeof v==='object'){const flags={};for(const k of ['planned','visited'])if(typeof v[k]==='boolean')flags[k]=v[k];if(Object.keys(flags).length)result.dealerStatus[dealer.id]=flags}}
+ for(const [id,e] of Object.entries(d.eventsById||{}))if(e&&/^[\w-]+$/.test(id)&&e.id===id&&/^2027-02-(17|18|19|20|21|22)$/.test(e.date)&&/^\d\d:\d\d$/.test(e.start)&&/^\d\d:\d\d$/.test(e.end))result.events.push(e);
+ result.bmcNews=cleanNewsMap(d.bmcNews);
+ result.bmcNewsRead=cleanNewsRead(d.bmcNewsRead);
+ result.bmcNewsChecks=cleanNewsChecks(d.bmcNewsChecks);
+ return result;
+}
+function writeLocal(){try{localStorage.setItem(key,JSON.stringify(state));return true}catch{return false}}
+function persistMeta(){try{localStorage.setItem(cloudKey,JSON.stringify(cloudMeta));return true}catch{cloudStatus('Lokale synchronisatiewachtrij kan niet worden opgeslagen. Maak een back-up.','error');return false}}
+function cloudStatus(msg,kind='wait'){$('cloudStatus').textContent=msg;$('cloudStatus').dataset.kind=kind}
+function statusPending(){const n=Object.keys(cloudMeta.pending).length;cloudStatus(n?'Firebase · '+n+' wijziging(en) wachten op opslag':cloudOnline?'Firebase · gesynchroniseerd':'Firebase · lokaal opgeslagen, verbinding niet bevestigd',n||!cloudOnline?'wait':'ok')}
+function refreshRemote(){
+ updateNewsTab();
+ if(tab==='Looplijst'){renderDealerRows();return}
+ if(tab==='Notities'||tab==='Wensenlijst'){
+  const t=$('view').querySelector('textarea');if(t){const val=tab==='Notities'?state.notes:state.wish;if(t.value!==val){const a=t.selectionStart,b=t.selectionEnd;t.value=val;if(t===document.activeElement)t.setSelectionRange(Math.min(a,val.length),Math.min(b,val.length))}return}
+ }
+ const f=$('eventform');const values=f?Object.fromEntries(new FormData(f)):null;
+ render();if(values&&$('eventform'))for(const [name,value] of Object.entries(values))if($('eventform').elements[name])$('eventform').elements[name].value=value;
+}
+function applyCloud(d){
+ const next=clone(d);for(const [k,entry] of Object.entries(cloudMeta.pending))slot(next,JSON.parse(k),entry.value);
+ const newState=stateFromCloud(next);
+ if(JSON.stringify(flatState(state))!==JSON.stringify(flatState(newState))){state=newState;savedFlat=flatState(state);if(!writeLocal())cloudStatus('Cloudgegevens ontvangen; lokale opslag mislukt.','error');refreshRemote()}
+}
+function captureChanges(){
+ const next=flatState(state);
+ if(cloudMeta.binding){
+  let changed=false;
+  for(const k of new Set([...Object.keys(savedFlat||{}),...Object.keys(next)])){
+   const a=savedFlat?.[k], b=next[k];
+   if(JSON.stringify(a)!==JSON.stringify(b)){cloudMeta.pending[k]={value:b===undefined?null:b,token:Date.now()+'-'+Math.random()};changed=true}
+  }
+  if(changed){persistMeta();statusPending();scheduleWrite()}
+ }
+ savedFlat=next;
+}
+savedFlat=flatState(state);
+cloudCapture=captureChanges;
+function scheduleWrite(){clearTimeout(writeTimer);if(cloudReady&&cloudOnline&&currentUser)writeTimer=setTimeout(flushCloud,500)}
+async function flushCloud(){
+ if(writing||!cloudReady||!cloudOnline||!ref||!currentUser)return;
+ const entries=clone(cloudMeta.pending), keys=Object.keys(entries);if(!keys.length){statusPending();return}
+ const run=epoch;writing=true;statusPending();
+ try{
+  const patch=patchFrom(Object.fromEntries(keys.map(k=>[k,entries[k].value])));
+  patch.gewijzigdOp=sdk.serverTimestamp();
+  const fields=keys.map(k=>new sdk.FieldPath(...JSON.parse(k)));fields.push(new sdk.FieldPath('gewijzigdOp'));
+  await sdk.setDoc(ref,patch,{mergeFields:fields});
+  if(epoch!==run)return;
+  for(const k of keys)if(cloudMeta.pending[k]?.token===entries[k].token)delete cloudMeta.pending[k];
+  persistMeta();statusPending();
+ }catch(e){if(epoch===run){cloudOnline=false;cloudStatus('Firebase-opslag mislukt: '+(e.code||e.message)+'. Wijzigingen blijven lokaal bewaard.','error')}}
+ finally{if(epoch===run){writing=false;if(Object.keys(cloudMeta.pending).length)scheduleWrite()}}
+}
+function parseConfig(text){
+ const a=text.indexOf('{'),b=text.lastIndexOf('}');if(a<0||b<=a)throw Error('Geen geldig configuratieobject.');
+ const c=JSON.parse(text.slice(a,b+1).replace(/([{,]\s*)([A-Za-z_$][\w$]*)\s*:/g,'$1"$2":').replace(/,\s*}/g,'}'));
+ for(const k of ['apiKey','authDomain','projectId','appId'])if(typeof c[k]!=='string'||!c[k].trim()||c[k].includes('...'))throw Error('Configuratie mist '+k);
+ return c;
+}
+function storedConfig(){try{return JSON.parse(localStorage.getItem(configKey)||'null')}catch{return null}}
+function cloudLoginView(user){
+ $('cloudLogin').hidden=!!user||!auth;$('cloudLogout').hidden=!user;$('cloudAccount').textContent=user?user.email||'Ingelogd':'';
+}
+function disconnectListener(){epoch++;unsubscribe?.();unsubscribe=undefined;clearTimeout(writeTimer);cloudReady=false;cloudOnline=false;writing=false;ref=undefined}
+async function startCloud(user){
+ disconnectListener();currentUser=user;cloudLoginView(user);
+ if(!user){$('cloudPanel').open=true;cloudStatus(cloudMeta.binding?'Firebase · niet ingelogd, wijzigingen blijven lokaal':'Firebase · log in om te synchroniseren');return}
+ const run=epoch,binding=currentConfig.projectId+'|'+user.uid;
+ if(cloudMeta.binding&&cloudMeta.binding!==binding){cloudStatus('Dit apparaat bevat BMC-gegevens van een ander Firebase-account. Log in met het oorspronkelijke account.','error');return}
+ cloudStatus('Firebase · gegevens ophalen…');
+ ref=sdk.doc(db,'users',user.uid,'apps','bmc2027');
+ const documentRef=ref;
+ try{
+  const initial=clone(state), first=!cloudMeta.binding;
+  const initialData=patchFrom(flatState(initial));initialData.gewijzigdOp=sdk.serverTimestamp();
+  const existed=await sdk.runTransaction(db,async tx=>{const snap=await tx.get(documentRef);if(!snap.exists())tx.set(documentRef,initialData);return snap.exists()});
+  if(epoch!==run)return;
+  if(first&&existed){
+   // Nooit bestaande clouddata overschrijven met een oude lokale kopie.
+   try{localStorage.setItem(migrationBackupKey,JSON.stringify(state))}catch{cloudStatus('Kan oude lokale gegevens niet veiligstellen. Exporteer eerst een back-up en klik Opnieuw verbinden.','error');return}
+   $('cloudBackup').hidden=false;
+  }
+  if(first&&!existed){
+   // Wijzigingen tijdens de eerste verbinding nog meenemen.
+   const before=flatState(initial),now=flatState(state);
+   for(const k of new Set([...Object.keys(before),...Object.keys(now)]))if(JSON.stringify(before[k])!==JSON.stringify(now[k]))cloudMeta.pending[k]={value:now[k]===undefined?null:now[k],token:Date.now()+'-'+Math.random()};
+  }
+  cloudMeta.binding=binding;persistMeta();
+  unsubscribe=sdk.onSnapshot(documentRef,{includeMetadataChanges:true},snap=>{
+   if(epoch!==run)return;
+   if(snap.metadata.fromCache){cloudOnline=false;statusPending();return}
+   if(snap.metadata.hasPendingWrites){cloudStatus('Firebase · wijzigingen worden opgeslagen…');return}
+   if(!snap.exists()){cloudOnline=false;cloudStatus('BMC-document ontbreekt. Klik op Opnieuw verbinden.','error');return}
+   cloudReady=true;cloudOnline=true;applyCloud(snap.data());statusPending();scheduleWrite();
+  },e=>{if(epoch===run){cloudOnline=false;cloudStatus('Firebase: '+(e.code==='permission-denied'?'geen toegang. Controleer de regels voor bmc2027.':e.code||e.message),'error')}});
+ }catch(e){if(epoch===run)cloudStatus('Firebase: '+(e.code==='permission-denied'?'geen toegang. Controleer de regels voor bmc2027.':e.code||e.message)+'. Lokale gegevens blijven bewaard.','error')}
+}
+async function connectCloud(config){
+ if(connecting||auth)return;connecting=true;$('cloudConnect').disabled=true;cloudStatus('Firebase · verbinden…');
+ try{
+  const base='https://www.gstatic.com/firebasejs/13.5.1/';
+  const [a,b,c]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
+  sdk={...a,...b,...c};currentConfig=config;
+  const app=sdk.initializeApp(config,'WimsApps-BMC-v1');auth=sdk.getAuth(app);db=sdk.getFirestore(app);
+  try{localStorage.setItem(configKey,JSON.stringify(config))}catch{}
+  $('cloudSetup').hidden=true;$('cloudLogin').hidden=false;
+  sdk.onAuthStateChanged(auth,startCloud,e=>cloudStatus(e.code||e.message,'error'));
+ }catch(e){cloudStatus('Firebase-verbinding mislukt: '+(e.code||e.message),'error');$('cloudConnect').disabled=false}
+ finally{connecting=false}
+}
+$('cloudConfigForm').onsubmit=e=>{e.preventDefault();try{connectCloud(parseConfig($('cloudConfig').value))}catch(e){cloudStatus(e.message,'error')}};
+$('cloudLogin').onsubmit=async e=>{e.preventDefault();$('cloudSignIn').disabled=true;try{await sdk.signInWithEmailAndPassword(auth,$('cloudEmail').value.trim(),$('cloudPassword').value)}catch(e){cloudStatus(e.code==='auth/invalid-credential'?'E-mailadres of wachtwoord onjuist.':e.code||e.message,'error')}finally{$('cloudPassword').value='';$('cloudSignIn').disabled=false}};
+$('cloudLogout').onclick=async()=>{if(Object.keys(cloudMeta.pending).length&&!confirm('Er wachten nog wijzigingen op synchronisatie. Toch uitloggen?'))return;try{await sdk.signOut(auth)}catch(e){cloudStatus(e.code||e.message,'error')}};
+$('cloudRetry').onclick=()=>{if(auth&&currentUser)startCloud(currentUser);else if(!auth){const c=storedConfig();if(c)connectCloud(c);else $('cloudPanel').open=true}else $('cloudPanel').open=true};
+$('cloudBackup').onclick=()=>{const old=localStorage.getItem(migrationBackupKey);if(old)download(old,'bmc-voor-firebase.json','application/json')};
+window.addEventListener('online',()=>{if(currentUser&&!cloudReady)startCloud(currentUser);else scheduleWrite()});
+window.addEventListener('offline',()=>{cloudOnline=false;statusPending()});
+try{$('cloudBackup').hidden=!localStorage.getItem(migrationBackupKey)}catch{}
+const cfg=storedConfig();
+if(cfg){$('cloudConfig').value=JSON.stringify(cfg,null,2);connectCloud(cfg)}
+else{$('cloudPanel').open=true;cloudStatus('Firebase · nog niet ingesteld; gegevens blijven lokaal')}
+
+</script></body></html>
