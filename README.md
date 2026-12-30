@@ -75,6 +75,9 @@ Na de koppeling bewaart de app offline wijzigingen in een lokale wachtrij. Het F
 
 ## Versiegeschiedenis
 
+### v1.8 BMC updates losgekoppeld van html
+
+
 ### v1.7 – Firebase-synchronisatie (29 december 2026)
 
 - Je kunt je gegevens via Firebase synchroniseren tussen apparaten.
