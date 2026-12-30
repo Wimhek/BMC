@@ -32,7 +32,7 @@ Open `BMC_2027_v1.7.html` in een moderne browser met JavaScript en lokale opslag
 | Instellingen | Kies de herinneringstijd voor je agenda en exporteer of herstel een back-up. |
 
 > [!NOTE]
-> De reisgegevens, artiesten en stands staan in het HTML-bestand. De app haalt wijzigingen niet automatisch op. **BMC-updates** geeft de stand van 11 december 2026 weer. Raadpleeg het [officiële programma](https://www.blackpoolmagicconvention.com/upcoming/) voor actuele tijden.
+>  Raadpleeg het [officiële programma](https://www.blackpoolmagicconvention.com/upcoming/) voor actuele tijden.
 
 ## Je programma naar je agenda exporteren
 
