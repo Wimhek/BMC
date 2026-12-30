@@ -71,3 +71,48 @@ Voor synchronisatie heb je een Firebase-project nodig met Cloud Firestore, een b
 Als er nog geen BMC-document bestaat, kopieert de app je lokale gegevens naar Firestore. Bestaat het document al, dan krijgen de cloudgegevens bij de eerste koppeling voorrang. Via **Oude lokale kopie exporteren** kun je de eerdere gegevens van dat apparaat downloaden als `bmc-voor-firebase.json`.
 
 Na de koppeling bewaart de app offline wijzigingen in een lokale wachtrij. Het Firebase-paneel toont of er nog wijzigingen wachten. Controleer vóór het wisselen van apparaat of de status **gesynchroniseerd** is.
+
+
+## Versiegeschiedenis
+
+### v1.7 – Firebase-synchronisatie (29 december 2026)
+
+- Je kunt je gegevens via Firebase synchroniseren tussen apparaten.
+- Na het koppelen bewaart de app offline wijzigingen lokaal in een wachtrij tot de verbinding terug is.
+- Als er bij de eerste koppeling al gegevens in de cloud staan, krijgen die voorrang. Je kunt de oude lokale kopie apart exporteren.
+
+### v1.6 – Vereenvoudigde looplijst en instellingen
+
+- De kolom **Area** is uit de looplijst verwijderd. De zaal en het standnummer blijven zichtbaar en bestaande vinkjes blijven behouden.
+- De oude links naar Apple-opdrachten zijn uit **Instellingen** verwijderd.
+
+### v1.5 – Dealerwebsites en Apple-notities
+
+- De looplijst bevat nu links naar dealerwebsites uit een bijgewerkt CSV-bestand. Bestaande vinkjes blijven behouden.
+- De knop **Apple-notities** start de Apple-opdracht `BMC open`.
+
+### v1.4 – Bediening op de iPad
+
+- Bij sorteren op **Te bezoeken** of **Bezocht** staan aangevinkte dealers standaard bovenaan.
+- Grotere aanraakvlakken maken de looplijst makkelijker te bedienen op de iPad.
+
+### v1.3 – Looplijst voor dealers
+
+- De nieuwe looplijst bevat 210 standvermeldingen die je kunt doorzoeken en sorteren.
+- Je kunt per stand aanvinken of je die wilt bezoeken of al hebt bezocht. De app bewaart de vinkjes lokaal.
+
+### v1.2 – Apple-opdrachten per notitie
+
+- Elke Apple-notitie kan een eigen lokale Apple-opdracht gebruiken. Bestaande gegevens blijven behouden.
+- Het versienummer staat rechtsboven in de app.
+
+### v1.1 – Meerdere Apple-notities en back-ups
+
+- Je kunt meerdere Apple-notities koppelen. De app neemt de bestaande notitielink automatisch over.
+- Je kunt een back-up van je gegevens maken en terugzetten.
+- De app heeft pictogrammen voor de browser en het Apple-beginscherm gekregen.
+
+### v1.0 – Eerste versie
+
+- De eerste versie bevat een reisoverzicht, een persoonlijke kalender, favorieten, een checklist, notities en links.
+- Je kunt activiteiten als ICS-bestand exporteren naar je agenda.
